@@ -165,7 +165,7 @@ check('the bot wins most levels', wins >= levels.length * 0.75, `${wins}/${level
 // veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
 await page.evaluate(() => { vr.ui.close?.(); vr.ui.showMenu(); });
 await page.waitForTimeout(300);
-await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vr.start(0); botRune(); }); await page.waitForTimeout(3000); await page.evaluate(() => { vr.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vr.ui.close?.(); vr.ui.showMenu(); }); });
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vr.ui.close?.(); vr.start(0); botRune(); }); await page.waitForFunction(() => !!document.querySelector('.results'), null, { timeout: 40000 }).catch(() => {}); await page.evaluate(() => { vr.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vr.ui.close?.(); vr.ui.showMenu(); }); });
 await page.evaluate(() => { vr.ui.close?.(); vr.ui.showMenu(); });
 await page.waitForTimeout(200);
 await page.evaluate(() => { vr.save.stars = { 0: 3, 1: 2 }; localStorage.setItem('veyrune.save.v1', JSON.stringify(vr.save)); location.reload(); });

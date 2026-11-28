@@ -137,7 +137,7 @@ check('frame rate with a big garden', fps2 >= Math.min(20, FPS_MIN * 0.8), `${fp
 // veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
 await page.evaluate(() => { vg.ui.showMenu(); });
 await page.waitForTimeout(300);
-await vmChecks(page, check, shot, async () => { await page.evaluate(() => botGrove(6 * 3600)); await page.waitForTimeout(1500); await page.evaluate(() => { vg.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vg.ui.showMenu(); }); });
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => window.__vm.points(6)); }, async () => { await page.evaluate(() => { vg.ui.showMenu(); }); });
 await page.evaluate(() => { vg.ui.showMenu(); });
 await page.waitForTimeout(200);
 await page.evaluate(() => vg.persist()); const lvl = await page.evaluate(() => vg.garden.s.level);

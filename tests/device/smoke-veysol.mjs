@@ -80,9 +80,11 @@ if (mv) {
 } else check('dragging a card onto a column moves it', false, 'no move found');
 // undo
 const movesBefore = await page.evaluate(() => vs.game.piles.map((p) => p.cards.length).join(','));
-await page.evaluate(() => { const m = vs.game.legalMoves()[0]; if (m) { vs.game.move(m); vs.after(); } }); await settle();
+const undoMove = await page.evaluate(() => { const m = vs.game.legalMoves()[0]; if (m) { vs.game.move(m); vs.after(); } return JSON.stringify(m); }); await settle();
+await page.waitForFunction(() => !document.querySelector('#undo-btn').disabled && !vs.view.busy, null, { timeout: 5000 }).catch(() => {});
 await page.click('#undo-btn'); await settle();
-check('undo puts it back', (await page.evaluate(() => vs.game.piles.map((p) => p.cards.length).join(','))) === movesBefore);
+const afterUndo = await page.evaluate(() => vs.game.piles.map((p) => p.cards.length).join(','));
+check('undo puts it back', afterUndo === movesBefore, afterUndo === movesBefore ? '' : `${undoMove} ${movesBefore} -> ${afterUndo}`);
 // tap a card: it goes to the best place
 let tapMv = null;
 for (let i = 0; i < 30 && !tapMv; i++) {
@@ -96,13 +98,13 @@ check('hint shows a move', await page.evaluate(() => !!vs.view.hint));
 const fps = await fpsFor(2500);
 check('frame rate', fps >= FPS_MIN, `${fps.toFixed(1)} fps`);
 
-await page.evaluate(() => { vs.save.settings.autoFound = true; });
 // leave and continue
 const mid = await page.evaluate(() => vs.game.moves);
 await page.click('[data-act=game-menu]'); await page.waitForTimeout(150); await page.click('[data-act=menu]'); await page.waitForTimeout(200);
 check('menu offers Continue', (await page.locator('[data-act=resume-saved]').count()) === 1);
 await page.click('[data-act=resume-saved]'); await settle();
 check('continue brings the same game back', (await page.evaluate(() => vs.game.moves)) === mid);
+await page.evaluate(() => { vs.save.settings.autoFound = true; });
 
 // finishing: an almost-won game finishes itself, then the result screen
 await page.evaluate(() => {
@@ -168,7 +170,7 @@ check('frame rate while dealing Spider (104 cards)', fps2 >= Math.min(20, FPS_MI
 // veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
 await page.evaluate(() => { vs.ui.showMenu(); });
 await page.waitForTimeout(300);
-await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vs.start('klondike1'); botSol(); }); await page.waitForTimeout(3000); await page.evaluate(() => { vs.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vs.ui.showMenu(); }); });
+await vmChecks(page, check, shot, async () => { for (let t = 0; t < 3; t++) { const r = await page.evaluate(async () => { vs.start('klondike1'); await new Promise((res) => setTimeout(res, 80)); return botSol(); }); if (r.won) break; } await page.waitForFunction(() => !!document.querySelector('.results'), null, { timeout: 20000 }).catch(() => {}); await page.evaluate(() => { vs.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vs.ui.showMenu(); }); });
 await page.evaluate(() => { vs.ui.showMenu(); });
 await page.waitForTimeout(200);
 await page.evaluate(() => { localStorage.setItem('veysol.save.v1', JSON.stringify(vs.save)); location.reload(); });

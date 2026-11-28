@@ -1,6 +1,7 @@
 // Checks the veymia features every game shares: season banner, daily gift, season rewards, shop, looks, effects.
 // Call from a game's play-test while its main menu is showing. `points` plays something worth season points.
 export async function vmChecks(page, check, shot, points, menu = async () => page.evaluate(() => window.__vm.h.onClose?.())) {
+  await page.waitForTimeout(1500); await menu(); await page.waitForTimeout(300);
   const ok = await page.evaluate(() => !!window.__vm);
   check('veymia system loaded', ok); if (!ok) return;
   await page.evaluate(() => window.__vm.debug().setNow('2026-12-15'));
