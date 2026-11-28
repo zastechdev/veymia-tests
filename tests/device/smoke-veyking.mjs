@@ -3,6 +3,7 @@
 // Usage: node smoke-veyking.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -115,6 +116,12 @@ await waitAi(); const took = Date.now() - t0;
 check('Champion level replies within 6 seconds', await page.evaluate(() => vk.moves.length === 2) && took < 6000, `${took} ms`);
 check('frame rate while the computer thinks', fps >= FPS_MIN, `${fps.toFixed(1)} fps`);
 await shot(page, '4-champion');
+// veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
+await page.evaluate(() => { vk.menu(); });
+await page.waitForTimeout(300);
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vk.ui.close(); vk.startPuzzle(0, 1); }); await page.waitForTimeout(400); await tapMove(await page.evaluate(() => vk.SETS[0][1].move)); await page.waitForTimeout(1500); await page.evaluate(() => { vk.menu(); }); }, async () => { await page.evaluate(() => { vk.menu(); }); });
+await page.evaluate(() => { vk.menu(); });
+await page.waitForTimeout(200);
 await page.evaluate(() => { vk.storeGame(); localStorage.setItem('veyking.save.v1', JSON.stringify(vk.save)); location.reload(); });
 await page.waitForFunction(() => window.vk && document.querySelector('.logo'), null, { timeout: 30000 });
 check('save survives restart', await page.evaluate(() => !!vk.save.solved['1-0'] && !!vk.save.game));

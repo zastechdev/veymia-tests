@@ -3,6 +3,7 @@
 // Usage: node smoke-veygrove.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -133,6 +134,12 @@ const fps2 = await fpsFor(3000);
 await shot(page, '5-big-garden');
 check('frame rate with a big garden', fps2 >= Math.min(20, FPS_MIN * 0.8), `${fps2.toFixed(1)} fps`);
 
+// veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
+await page.evaluate(() => { vg.ui.showMenu(); });
+await page.waitForTimeout(300);
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => botGrove(6 * 3600)); await page.waitForTimeout(1500); await page.evaluate(() => { vg.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vg.ui.showMenu(); }); });
+await page.evaluate(() => { vg.ui.showMenu(); });
+await page.waitForTimeout(200);
 await page.evaluate(() => vg.persist()); const lvl = await page.evaluate(() => vg.garden.s.level);
 await reload();
 check('save survives restart', (await page.evaluate(() => vg.garden.s.level)) === lvl);

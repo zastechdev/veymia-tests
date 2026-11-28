@@ -3,6 +3,7 @@
 // Usage: node smoke-veytile.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -99,6 +100,12 @@ check('the bot clears all 10 layouts', cleared === 10, `${cleared}/10, ${shuffle
 await page.evaluate(() => { vt.ui.close(); vt.startLevel(9); }); await page.waitForTimeout(600);
 const fps2 = await fpsFor(2500); await shot(page, '4-turtle');
 check('frame rate on the biggest board (174 tiles)', fps2 >= Math.min(20, FPS_MIN * 0.8), `${fps2.toFixed(1)} fps`);
+// veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
+await page.evaluate(() => { vt.ui.close(); vt.ui.showMenu(); });
+await page.waitForTimeout(300);
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vt.ui.close(); vt.startLevel(0); botTile(); }); await page.waitForTimeout(2000); await page.evaluate(() => { vt.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vt.ui.close(); vt.ui.showMenu(); }); });
+await page.evaluate(() => { vt.ui.close(); vt.ui.showMenu(); });
+await page.waitForTimeout(200);
 await page.evaluate(() => { localStorage.setItem('veytile.save.v1', JSON.stringify(vt.save)); location.reload(); });
 await page.waitForFunction(() => window.vt && document.querySelector('.logo'), null, { timeout: 30000 });
 check('save survives restart', await page.evaluate(() => vt.save.theme === 'night' && vt.save.won >= 2));

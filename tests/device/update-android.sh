@@ -6,8 +6,8 @@ set -uo pipefail
 read -r game old new < upd/info.txt; pkg="com.veymia.$game"; res="$(pwd)/device-results"; mkdir -p "$res"
 ready() { for i in $(seq 1 60); do adb reconnect offline >/dev/null 2>&1; if [ "$(adb get-state 2>/dev/null)" = "device" ] && [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then return 0; fi; sleep 5; done; return 1; }
 timeout 300 adb wait-for-device; ready || { echo "FAIL emulator"; exit 1; }; sleep 15
-(cd upd/server && exec python3 -m http.server 8765 > "$res/update-server.log" 2>&1 < /dev/null &)
-trap 'pkill -f "http.server 8765" || true' EXIT
+(cd upd/server && exec python3 ../../tests/device/cors-server.py 8765 > "$res/update-server.log" 2>&1 < /dev/null &)
+trap 'pkill -f "cors-server.py 8765" || true' EXIT
 sleep 2; curl -s "http://127.0.0.1:8765/updates/$game/android.json" | head -c 300; echo
 (cd tests/device && npm ci --no-audit --no-fund >/dev/null)
 version() {

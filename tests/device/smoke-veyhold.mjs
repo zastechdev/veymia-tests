@@ -3,6 +3,7 @@
 // Usage: node smoke-veyhold.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -119,6 +120,12 @@ for (let m = 0; m < 6; m++) {
 check('the bot wins most maps', wins >= 4, `${wins}/6`);
 
 // save survives a restart of the page
+// veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
+await page.evaluate(() => { vh.ui.showMenu(); });
+await page.waitForTimeout(300);
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vh.startLevel(0); botHold(); }); await page.waitForTimeout(2500); await page.evaluate(() => { vh.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vh.ui.showMenu(); }); });
+await page.evaluate(() => { vh.ui.showMenu(); });
+await page.waitForTimeout(200);
 await page.evaluate(() => { vh.save.stars = { meadow: 3 }; localStorage.setItem('veyhold.save.v1', JSON.stringify(vh.save)); location.reload(); });
 await page.waitForFunction(() => window.vh && document.querySelector('.logo'), null, { timeout: 30000 });
 check('save survives restart', (await page.evaluate(() => vh.save.stars.meadow)) === 3);

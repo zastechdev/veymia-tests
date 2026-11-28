@@ -3,6 +3,7 @@
 // Usage: node smoke-veyblock.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -110,6 +111,12 @@ check('themes can be changed with stars', await page.evaluate(() => vb.save.them
 await page.evaluate(() => { vb.ui.close(); vb.start('adventure', 50); }); await page.waitForTimeout(600);
 const fps2 = await fpsFor(2500); await shot(page, '5-late');
 check('frame rate on a busy board', fps2 >= FPS_MIN, `${fps2.toFixed(1)} fps`);
+// veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
+await page.evaluate(() => { vb.ui.close(); vb.ui.showMenu(''); });
+await page.waitForTimeout(300);
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vb.ui.close(); vb.start('adventure', 0); botBlock(); }); await page.waitForTimeout(2200); await page.evaluate(() => { vb.ui.showMenu(''); }); }, async () => { await page.evaluate(() => { vb.ui.close(); vb.ui.showMenu(''); }); });
+await page.evaluate(() => { vb.ui.close(); vb.ui.showMenu(''); });
+await page.waitForTimeout(200);
 await page.evaluate(() => { localStorage.setItem('veyblock.save.v1', JSON.stringify(vb.save)); location.reload(); });
 await page.waitForFunction(() => window.vb && document.querySelector('.logo'), null, { timeout: 30000 });
 check('save survives restart', await page.evaluate(() => vb.save.theme === 'mint' && vb.save.best > 0 && vb.save.daily.streak === 1));

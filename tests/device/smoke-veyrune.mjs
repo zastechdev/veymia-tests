@@ -3,6 +3,7 @@
 // Usage: node smoke-veyrune.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -161,6 +162,12 @@ for (const i of levels) {
 check('the bot wins most levels', wins >= levels.length * 0.75, `${wins}/${levels.length}`);
 
 // save survives a restart of the page
+// veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
+await page.evaluate(() => { vr.ui.close?.(); vr.ui.showMenu(); });
+await page.waitForTimeout(300);
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vr.start(0); botRune(); }); await page.waitForTimeout(3000); await page.evaluate(() => { vr.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vr.ui.close?.(); vr.ui.showMenu(); }); });
+await page.evaluate(() => { vr.ui.close?.(); vr.ui.showMenu(); });
+await page.waitForTimeout(200);
 await page.evaluate(() => { vr.save.stars = { 0: 3, 1: 2 }; localStorage.setItem('veyrune.save.v1', JSON.stringify(vr.save)); location.reload(); });
 await page.waitForFunction(() => window.vr && document.querySelector('.logo'), null, { timeout: 30000 });
 check('save survives restart', (await page.evaluate(() => vr.save.stars[1])) === 2);

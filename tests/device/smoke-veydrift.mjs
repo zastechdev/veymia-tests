@@ -3,6 +3,7 @@
 // Usage: node smoke-veydrift.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -129,6 +130,12 @@ await shot(page, '5-late-race');
 check('frame rate on a late track', fpsLate >= Math.min(20, FPS_MIN * 0.8), `${fpsLate.toFixed(1)} fps`);
 await page.evaluate(() => { vd.autopilot = false; });
 
+// veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
+await page.evaluate(() => { vd.ui.showMenu(); });
+await page.waitForTimeout(300);
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vd.start(0); botDrift(); }); await page.waitForTimeout(3000); await page.evaluate(() => { vd.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vd.ui.showMenu(); }); });
+await page.evaluate(() => { vd.ui.showMenu(); });
+await page.waitForTimeout(200);
 await page.evaluate(() => { vd.save.place = { 0: 1, 1: 2 }; localStorage.setItem('veydrift.save.v1', JSON.stringify(vd.save)); location.reload(); });
 await page.waitForFunction(() => window.vd && document.querySelector('.logo'), null, { timeout: 30000 });
 check('save survives restart', (await page.evaluate(() => vd.save.place[1])) === 2);

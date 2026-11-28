@@ -3,6 +3,7 @@
 // Usage: node smoke-veyword.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -123,6 +124,12 @@ check('levels across all chapters can be solved', solved === 12, `${solved}/12`)
 await page.evaluate(() => { vw.ui.close(); vw.start(290, ''); }); await page.waitForTimeout(600);
 const fps2 = await fpsFor(2500); await shot(page, '5-late');
 check('frame rate on a late level', fps2 >= FPS_MIN, `${fps2.toFixed(1)} fps`);
+// veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
+await page.evaluate(() => { vw.ui.close(); vw.ui.showMenu(''); });
+await page.waitForTimeout(300);
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vw.ui.close(); vw.start(1, ''); botWord(); }); await page.waitForTimeout(2200); await page.evaluate(() => { vw.ui.showMenu(''); }); }, async () => { await page.evaluate(() => { vw.ui.close(); vw.ui.showMenu(''); }); });
+await page.evaluate(() => { vw.ui.close(); vw.ui.showMenu(''); });
+await page.waitForTimeout(200);
 await page.evaluate(() => { localStorage.setItem('veyword.save.v1', JSON.stringify(vw.save)); location.reload(); });
 await page.waitForFunction(() => window.vw && document.querySelector('.logo'), null, { timeout: 30000 });
 check('save survives restart', await page.evaluate(() => vw.save.level >= 1 && vw.save.daily.streak === 1 && vw.save.bonusTotal >= 1));

@@ -3,6 +3,7 @@
 // Usage: node smoke.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -127,6 +128,12 @@ for (const hero of ['kael', 'lyra', 'orin', 'brann']) {
 check('upgraded heroes reach the final boss', reached >= 3, `${reached}/4 reached, ${wins}/4 won`);
 
 // save survives a restart of the page
+// veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
+await page.evaluate(() => { vf.ui.showMenu(); });
+await page.waitForTimeout(300);
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => window.__vm.points(6)); }, async () => { await page.evaluate(() => { vf.ui.showMenu(); }); });
+await page.evaluate(() => { vf.ui.showMenu(); });
+await page.waitForTimeout(200);
 await page.evaluate(() => { vf.save.gold = 1234; vf.ui.showMenu(); localStorage.setItem('veyforge.save.v1', JSON.stringify(vf.save)); location.reload(); });
 await page.waitForFunction(() => window.vf && document.querySelector('.logo'), null, { timeout: 30000 });
 check('save survives restart', (await page.evaluate(() => vf.save.gold)) === 1234);

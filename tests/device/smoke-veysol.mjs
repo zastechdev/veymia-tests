@@ -3,6 +3,7 @@
 // Usage: node smoke-veysol.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -164,6 +165,12 @@ await page.evaluate(() => vs.start('spider4')); await page.waitForTimeout(400);
 const fps2 = await fpsFor(2500);
 check('frame rate while dealing Spider (104 cards)', fps2 >= Math.min(20, FPS_MIN * 0.8), `${fps2.toFixed(1)} fps`);
 
+// veymia features shared by every game (seasons, daily gift, rewards, shop, looks, effects)
+await page.evaluate(() => { vs.ui.showMenu(); });
+await page.waitForTimeout(300);
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { vs.start('klondike1'); botSol(); }); await page.waitForTimeout(3000); await page.evaluate(() => { vs.ui.showMenu(); }); }, async () => { await page.evaluate(() => { vs.ui.showMenu(); }); });
+await page.evaluate(() => { vs.ui.showMenu(); });
+await page.waitForTimeout(200);
 await page.evaluate(() => { localStorage.setItem('veysol.save.v1', JSON.stringify(vs.save)); location.reload(); });
 await page.waitForFunction(() => window.vs && document.querySelector('.logo'), null, { timeout: 30000 });
 check('save survives restart', await page.evaluate(() => vs.save.stats.klondike1.won >= 1 && vs.save.table === 'midnight'));
