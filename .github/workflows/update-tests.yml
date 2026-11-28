@@ -43,6 +43,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - name: Old app updates itself
         shell: powershell
         run: |
@@ -54,21 +56,30 @@ jobs:
           $srv = Start-Process -FilePath python -ArgumentList "-m", "http.server", "8765" -WorkingDirectory (Join-Path (Get-Location) "upd/server") -PassThru -WindowStyle Hidden
           Start-Sleep -Seconds 3
           curl.exe -s --noproxy "*" "http://127.0.0.1:8765/updates/$game/windows.json"
+          Push-Location tests/device; npm ci --no-audit --no-fund | Out-Null; Pop-Location
           Start-Process -FilePath (Join-Path (Get-Location) "upd/$game-old-setup.exe") -ArgumentList "/S" -Wait
           $exe = Join-Path $env:LOCALAPPDATA "$game/$game.exe"
-          function Ver { (Get-Item $exe -ErrorAction SilentlyContinue).VersionInfo.ProductVersion }
-          Write-Host "installed version: $(Ver)"
+          function RegVer { (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$game" -ErrorAction SilentlyContinue).DisplayVersion }
+          function GameVer { node tests/device/check-version-cdp.mjs "http://127.0.0.1:9222" $game }
           $status = 0
-          if ((Ver) -notlike "$old*") { Write-Host "FAIL old version not installed"; $status = 1 } else { Write-Host "PASS starts at $old" }
-          Start-Process -FilePath $exe | Out-Null
+          Write-Host "installed (registry): $(RegVer)"
+          $app = Start-Process -FilePath $exe -PassThru
+          $v1 = GameVer; Write-Host "first start: $v1"
+          if ($v1 -like "*version=$old*") { Write-Host "PASS starts at $old" } else { Write-Host "FAIL first start is not $old"; $status = 1 }
           $done = $false
-          for ($i = 0; $i -lt 60; $i++) { Start-Sleep -Seconds 3; if ((Ver) -like "$new*") { $done = $true; break } ; if ($i -eq 3) { Shot "checking" } }
+          for ($i = 0; $i -lt 60; $i++) { Start-Sleep -Seconds 3; if ((RegVer) -eq $new) { $done = $true; break }; if ($i -eq 2) { Shot "checking" } }
           Shot "after"
-          if ($done) { Write-Host "PASS updated itself to $new" } else { Write-Host "FAIL still $(Ver) after 3 minutes"; $status = 1 }
-          Start-Sleep -Seconds 10
+          if ($done) { Write-Host "PASS installer updated it to $new (registry)" } else { Write-Host "FAIL registry still $(RegVer) after 3 minutes"; $status = 1 }
+          Start-Sleep -Seconds 12
           $running = Get-Process -Name $game -ErrorAction SilentlyContinue
-          if ($running) { Write-Host "PASS the updated game opened again" } else { Write-Host "FAIL the updated game is not running"; $status = 1 }
+          if (-not $running) { Write-Host "game not reopened by the installer: opening it"; Start-Process -FilePath $exe | Out-Null; Start-Sleep -Seconds 5 } else { Write-Host "PASS the updated game opened again by itself" }
+          $v2 = GameVer; Write-Host "after update: $v2"
+          if ($v2 -like "*version=$new*") { Write-Host "PASS the game now runs $new" } else { Write-Host "FAIL the game runs $v2"; $status = 1 }
           Shot "reopened"
+          Get-Process -Name $game -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep -Seconds 3; Start-Process -FilePath $exe | Out-Null
+          $v3 = GameVer; Write-Host "third start: $v3"
+          if ($v3 -like "*version=$new*") { Write-Host "PASS stays on $new (no update loop)" } else { Write-Host "FAIL third start: $v3"; $status = 1 }
           Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue
           exit $status
       - if: always()

@@ -6,7 +6,8 @@ set -uo pipefail
 read -r game old new < upd/info.txt; pkg="com.veymia.$game"; res="$(pwd)/device-results"; mkdir -p "$res"
 ready() { for i in $(seq 1 60); do adb reconnect offline >/dev/null 2>&1; if [ "$(adb get-state 2>/dev/null)" = "device" ] && [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then return 0; fi; sleep 5; done; return 1; }
 timeout 300 adb wait-for-device; ready || { echo "FAIL emulator"; exit 1; }; sleep 15
-(cd upd/server && python3 -m http.server 8765 > "$res/update-server.log" 2>&1 &)
+(cd upd/server && exec python3 -m http.server 8765 > "$res/update-server.log" 2>&1 < /dev/null &)
+trap 'pkill -f "http.server 8765" || true' EXIT
 sleep 2; curl -s "http://127.0.0.1:8765/updates/$game/android.json" | head -c 300; echo
 (cd tests/device && npm ci --no-audit --no-fund >/dev/null)
 version() {
@@ -14,11 +15,11 @@ version() {
   for i in $(seq 1 30); do sock=$(adb shell cat /proc/net/unix | grep -o "webview_devtools_remote_$pid" | head -1); [ -n "$sock" ] && break; sleep 2; done
   [ -n "$sock" ] || { echo "version=none"; return; }
   adb forward --remove-all; adb forward tcp:9222 "localabstract:$sock" >/dev/null
-  (cd tests/device && node check-version.mjs lite:http://127.0.0.1:9222)
+  (cd tests/device && timeout 90 node check-version.mjs lite:http://127.0.0.1:9222) || echo "version=timeout"
 }
-start() { adb shell am start -W -n "$pkg/.MainActivity" >/dev/null 2>&1; sleep 12; }
-adb install -r "upd/$game-old.apk" || { echo "FAIL install"; exit 1; }
-start; v1=$(version); echo "first start: $v1"; sleep 25   # the app checks and downloads in the background
+start() { timeout 60 adb shell am start -W -n "$pkg/.MainActivity" >/dev/null 2>&1; sleep 12; }
+timeout 180 adb install -r "upd/$game-old.apk" || { echo "FAIL install"; exit 1; }
+start; v1=$(version); echo "first start: $v1"; sleep 35   # the app checks and downloads in the background
 adb exec-out screencap -p > "$res/update-android-1.png"
 adb shell am force-stop "$pkg"; sleep 2
 start; v2=$(version); echo "second start: $v2"
