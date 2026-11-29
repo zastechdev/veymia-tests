@@ -1,0 +1,212 @@
+{
+ "virtual_currency": [
+  {
+   "sku": "veyforge.gems",
+   "name": {
+    "en": "veyforge gems"
+   },
+   "description": {
+    "en": "Gems for veyforge: Blade Survivors. Spend them on looks and effects in this game; they never help you win."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyforge"
+   ],
+   "order": 1,
+   "image_url": "https://veymia.com/media/tile-veyforge.webp",
+   "is_hard": true,
+   "prices": []
+  }
+ ],
+ "virtual_items": [
+  {
+   "sku": "veyforge.supporter",
+   "name": {
+    "en": "Supporter Pack (veyforge)"
+   },
+   "description": {
+    "en": "Gold looks for battlegrounds and hero auras, gold sparkle effect, 800 gems"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyforge"
+   ],
+   "order": 1,
+   "image_url": "https://veymia.com/media/tile-veyforge.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": null,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "one-time-pack",
+       "value": {
+        "en": "One-time pack"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyforge.winter.pass",
+   "name": {
+    "en": "Winter Season Pass (veyforge)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyforge"
+   ],
+   "order": 5,
+   "image_url": "https://veymia.com/media/tile-veyforge.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": null,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyforge.winter.ground.deluxe",
+   "name": {
+    "en": "Winter deluxe battleground (veyforge)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyforge"
+   ],
+   "order": 6,
+   "image_url": "https://veymia.com/media/tile-veyforge.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": null,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "virtual_currency_packages": [
+  {
+   "sku": "veyforge.gems.500",
+   "name": {
+    "en": "500 gems (veyforge)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyforge"
+   ],
+   "order": 2,
+   "image_url": "https://veymia.com/media/tile-veyforge.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyforge.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   }
+  }
+ ],
+ "bundles": []
+}
