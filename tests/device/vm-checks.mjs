@@ -7,7 +7,9 @@ export async function vmChecks(page, check, shot, points, menu = async () => pag
   await page.evaluate(() => window.__vm.debug().setNow('2026-12-15'));
   await menu(); await page.waitForTimeout(300);
   check('season banner in the menu (Winter)', await page.evaluate(() => /Winter/.test(document.querySelector('.vm-season')?.textContent || '')));
-  check('snow is falling', await page.evaluate(() => !document.getElementById('vm-fx').classList.contains('off')));
+  // a phone or PC set to "reduce motion" gets no falling effects, by design
+  const calm = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  check(calm ? 'no falling effects when the device asks for less motion' : 'snow is falling', await page.evaluate((calm) => document.getElementById('vm-fx').classList.contains('off') === calm, calm));
   // daily gift
   await page.click('[data-vm=daily]'); await page.waitForTimeout(250);
   const g0 = await page.evaluate(() => window.__vm.store.s.gems);
@@ -44,7 +46,7 @@ export async function vmChecks(page, check, shot, points, menu = async () => pag
   await page.click('[data-vm=fx][data-arg=off]'); await page.waitForTimeout(150);
   const off = await page.evaluate(() => document.getElementById('vm-fx').classList.contains('off'));
   await page.click('[data-vm=fx][data-arg=auto]'); await page.waitForTimeout(150);
-  check('seasonal effects can be turned off and on', off && await page.evaluate(() => !document.getElementById('vm-fx').classList.contains('off')));
+  check('seasonal effects can be turned off and on', off && await page.evaluate((calm) => document.getElementById('vm-fx').classList.contains('off') === calm, calm));
   await page.click('[data-vm=close]'); await page.waitForTimeout(150);
   // other seasons resolve correctly
   check('season calendar: Ramadan, Eid, Halloween, New Year on their dates', await page.evaluate(() => { const v = window.__vm, at = (d) => { v.debug().setNow(d); return v.season.id; }; const r = [at('2027-02-20'), at('2027-03-10'), at('2027-10-25'), at('2027-01-02'), at('2027-07-01')].join(','); v.debug().setNow(window.__vm.debug().dayKey(new Date())); return r === 'ramadan,eid,halloween,newyear,summer'; }));
