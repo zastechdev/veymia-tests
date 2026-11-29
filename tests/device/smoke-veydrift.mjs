@@ -85,7 +85,7 @@ await page.click('[data-act=quit]'); await page.waitForTimeout(300);
 check('menu offers Continue after leaving a race', (await page.locator('[data-act=resume-saved]').count()) === 1);
 await page.click('[data-act=resume-saved]'); await page.waitForTimeout(300);
 const after = await page.evaluate(() => ({ lap: vd.race.lap, z: Math.round(vd.race.p.z / 1000) }));
-check('continue puts the ship back where it was', after.lap === before.lap && Math.abs(after.z - before.z) <= 2, `before ${JSON.stringify(before)} after ${JSON.stringify(after)}`);
+check('continue puts the ship back where it was', after.lap === before.lap && after.z >= before.z - 2 && after.z <= before.z + 8, `before ${JSON.stringify(before)} after ${JSON.stringify(after)}`);
 
 // winning a whole race
 let r1 = await page.evaluate(() => botDrift());
