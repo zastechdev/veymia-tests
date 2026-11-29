@@ -79,8 +79,9 @@ for (let i = 0; i < 12 && !(await page.evaluate(() => vd.race.p.hits >= 1)); i++
 check('hitting a rock slows the ship', await page.evaluate(() => vd.race.p.hits >= 1));
 
 // leave and continue
-const before = await page.evaluate(() => ({ lap: vd.race.lap, z: Math.round(vd.race.p.z / 1000) }));
-await page.click('#pause-btn'); await page.waitForTimeout(150); await page.click('[data-act=quit]'); await page.waitForTimeout(300);
+await page.click('#pause-btn'); await page.waitForTimeout(150);
+const before = await page.evaluate(() => ({ lap: vd.race.lap, z: Math.round(vd.race.p.z / 1000) })); // measured once paused
+await page.click('[data-act=quit]'); await page.waitForTimeout(300);
 check('menu offers Continue after leaving a race', (await page.locator('[data-act=resume-saved]').count()) === 1);
 await page.click('[data-act=resume-saved]'); await page.waitForTimeout(300);
 const after = await page.evaluate(() => ({ lap: vd.race.lap, z: Math.round(vd.race.p.z / 1000) }));
