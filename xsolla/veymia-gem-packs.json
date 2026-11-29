@@ -1,0 +1,1087 @@
+{
+ "virtual_currency": [],
+ "virtual_items": [],
+ "virtual_currency_packages": [
+  {
+   "sku": "veyforge.gems.500",
+   "name": {
+    "en": "500 gems (veyforge)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyforge"
+   ],
+   "order": 2,
+   "image_url": "https://veymia.com/media/tile-veyforge.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyforge.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyforge.gems.1200",
+   "name": {
+    "en": "1,200 gems (veyforge)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyforge"
+   ],
+   "order": 3,
+   "image_url": "https://veymia.com/media/tile-veyforge.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyforge.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyforge.gems.3500",
+   "name": {
+    "en": "3,500 gems (veyforge)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyforge"
+   ],
+   "order": 4,
+   "image_url": "https://veymia.com/media/tile-veyforge.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyforge.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyhold.gems.500",
+   "name": {
+    "en": "500 gems (veyhold)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyhold"
+   ],
+   "order": 42,
+   "image_url": "https://veymia.com/media/tile-veyhold.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyhold.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyhold.gems.1200",
+   "name": {
+    "en": "1,200 gems (veyhold)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyhold"
+   ],
+   "order": 43,
+   "image_url": "https://veymia.com/media/tile-veyhold.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyhold.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyhold.gems.3500",
+   "name": {
+    "en": "3,500 gems (veyhold)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyhold"
+   ],
+   "order": 44,
+   "image_url": "https://veymia.com/media/tile-veyhold.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyhold.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyrune.gems.500",
+   "name": {
+    "en": "500 gems (veyrune)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyrune"
+   ],
+   "order": 82,
+   "image_url": "https://veymia.com/media/tile-veyrune.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyrune.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyrune.gems.1200",
+   "name": {
+    "en": "1,200 gems (veyrune)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyrune"
+   ],
+   "order": 83,
+   "image_url": "https://veymia.com/media/tile-veyrune.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyrune.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyrune.gems.3500",
+   "name": {
+    "en": "3,500 gems (veyrune)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyrune"
+   ],
+   "order": 84,
+   "image_url": "https://veymia.com/media/tile-veyrune.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyrune.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veydrift.gems.500",
+   "name": {
+    "en": "500 gems (veydrift)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veydrift"
+   ],
+   "order": 122,
+   "image_url": "https://veymia.com/media/tile-veydrift.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veydrift.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veydrift.gems.1200",
+   "name": {
+    "en": "1,200 gems (veydrift)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veydrift"
+   ],
+   "order": 123,
+   "image_url": "https://veymia.com/media/tile-veydrift.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veydrift.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veydrift.gems.3500",
+   "name": {
+    "en": "3,500 gems (veydrift)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veydrift"
+   ],
+   "order": 124,
+   "image_url": "https://veymia.com/media/tile-veydrift.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veydrift.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veygrove.gems.500",
+   "name": {
+    "en": "500 gems (veygrove)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veygrove"
+   ],
+   "order": 162,
+   "image_url": "https://veymia.com/media/tile-veygrove.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veygrove.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veygrove.gems.1200",
+   "name": {
+    "en": "1,200 gems (veygrove)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veygrove"
+   ],
+   "order": 163,
+   "image_url": "https://veymia.com/media/tile-veygrove.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veygrove.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veygrove.gems.3500",
+   "name": {
+    "en": "3,500 gems (veygrove)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veygrove"
+   ],
+   "order": 164,
+   "image_url": "https://veymia.com/media/tile-veygrove.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veygrove.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veysol.gems.500",
+   "name": {
+    "en": "500 gems (veysol)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veysol"
+   ],
+   "order": 202,
+   "image_url": "https://veymia.com/media/tile-veysol.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veysol.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veysol.gems.1200",
+   "name": {
+    "en": "1,200 gems (veysol)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veysol"
+   ],
+   "order": 203,
+   "image_url": "https://veymia.com/media/tile-veysol.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veysol.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veysol.gems.3500",
+   "name": {
+    "en": "3,500 gems (veysol)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veysol"
+   ],
+   "order": 204,
+   "image_url": "https://veymia.com/media/tile-veysol.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veysol.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veytile.gems.500",
+   "name": {
+    "en": "500 gems (veytile)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veytile"
+   ],
+   "order": 242,
+   "image_url": "https://veymia.com/media/tile-veytile.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veytile.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veytile.gems.1200",
+   "name": {
+    "en": "1,200 gems (veytile)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veytile"
+   ],
+   "order": 243,
+   "image_url": "https://veymia.com/media/tile-veytile.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veytile.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veytile.gems.3500",
+   "name": {
+    "en": "3,500 gems (veytile)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veytile"
+   ],
+   "order": 244,
+   "image_url": "https://veymia.com/media/tile-veytile.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veytile.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyword.gems.500",
+   "name": {
+    "en": "500 gems (veyword)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyword"
+   ],
+   "order": 282,
+   "image_url": "https://veymia.com/media/tile-veyword.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyword.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyword.gems.1200",
+   "name": {
+    "en": "1,200 gems (veyword)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyword"
+   ],
+   "order": 283,
+   "image_url": "https://veymia.com/media/tile-veyword.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyword.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyword.gems.3500",
+   "name": {
+    "en": "3,500 gems (veyword)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyword"
+   ],
+   "order": 284,
+   "image_url": "https://veymia.com/media/tile-veyword.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyword.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyblock.gems.500",
+   "name": {
+    "en": "500 gems (veyblock)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyblock"
+   ],
+   "order": 322,
+   "image_url": "https://veymia.com/media/tile-veyblock.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyblock.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyblock.gems.1200",
+   "name": {
+    "en": "1,200 gems (veyblock)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyblock"
+   ],
+   "order": 323,
+   "image_url": "https://veymia.com/media/tile-veyblock.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyblock.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyblock.gems.3500",
+   "name": {
+    "en": "3,500 gems (veyblock)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyblock"
+   ],
+   "order": 324,
+   "image_url": "https://veymia.com/media/tile-veyblock.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyblock.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyking.gems.500",
+   "name": {
+    "en": "500 gems (veyking)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyking"
+   ],
+   "order": 362,
+   "image_url": "https://veymia.com/media/tile-veyking.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyking.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyking.gems.1200",
+   "name": {
+    "en": "1,200 gems (veyking)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyking"
+   ],
+   "order": 363,
+   "image_url": "https://veymia.com/media/tile-veyking.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyking.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyking.gems.3500",
+   "name": {
+    "en": "3,500 gems (veyking)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyking"
+   ],
+   "order": 364,
+   "image_url": "https://veymia.com/media/tile-veyking.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyking.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  }
+ ],
+ "bundles": []
+}

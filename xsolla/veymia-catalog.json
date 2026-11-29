@@ -18717,7 +18717,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyforge.gems.1200",
@@ -18752,7 +18753,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyforge.gems.3500",
@@ -18787,7 +18789,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyhold.gems.500",
@@ -18822,7 +18825,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyhold.gems.1200",
@@ -18857,7 +18861,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyhold.gems.3500",
@@ -18892,7 +18897,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyrune.gems.500",
@@ -18927,7 +18933,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyrune.gems.1200",
@@ -18962,7 +18969,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyrune.gems.3500",
@@ -18997,7 +19005,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veydrift.gems.500",
@@ -19032,7 +19041,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veydrift.gems.1200",
@@ -19067,7 +19077,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veydrift.gems.3500",
@@ -19102,7 +19113,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veygrove.gems.500",
@@ -19137,7 +19149,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veygrove.gems.1200",
@@ -19172,7 +19185,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veygrove.gems.3500",
@@ -19207,7 +19221,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veysol.gems.500",
@@ -19242,7 +19257,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veysol.gems.1200",
@@ -19277,7 +19293,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veysol.gems.3500",
@@ -19312,7 +19329,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veytile.gems.500",
@@ -19347,7 +19365,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veytile.gems.1200",
@@ -19382,7 +19401,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veytile.gems.3500",
@@ -19417,7 +19437,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyword.gems.500",
@@ -19452,7 +19473,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyword.gems.1200",
@@ -19487,7 +19509,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyword.gems.3500",
@@ -19522,7 +19545,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyblock.gems.500",
@@ -19557,7 +19581,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyblock.gems.1200",
@@ -19592,7 +19617,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyblock.gems.3500",
@@ -19627,7 +19653,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyking.gems.500",
@@ -19662,7 +19689,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyking.gems.1200",
@@ -19697,7 +19725,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   },
   {
    "sku": "veyking.gems.3500",
@@ -19732,7 +19761,8 @@
    "limits": {
     "per_user": null,
     "per_item": null
-   }
+   },
+   "is_show_in_store": true
   }
  ],
  "bundles": []
