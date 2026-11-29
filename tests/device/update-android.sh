@@ -22,7 +22,7 @@ timeout 180 adb install -r "upd/$game-old.apk" || { echo "FAIL install"; exit 1;
 start; v1=$(version); echo "first start: $v1"; sleep 35   # the app checks and downloads in the background
 adb exec-out screencap -p > "$res/update-android-1.png"
 adb shell am force-stop "$pkg"; sleep 2
-start; v2=$(version); echo "second start: $v2"
+start; sleep 20; v2=$(version); echo "second start: $v2"   # it switches to the downloaded version a few seconds after opening
 sleep 25; adb shell am force-stop "$pkg"; sleep 2
 start; v3=$(version); echo "third start: $v3"
 adb exec-out screencap -p > "$res/update-android-2.png"
