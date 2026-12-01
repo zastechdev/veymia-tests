@@ -70,7 +70,7 @@ await tap(aimPt);
 const aim = await page.evaluate(() => { const c = vp.game.cue; return Math.abs(Math.atan2(Math.sin(vp.view.aim - Math.atan2(500 - c.y, 1500 - c.x)), Math.cos(vp.view.aim - Math.atan2(500 - c.y, 1500 - c.x)))); });
 check('tapping the table aims the cue there', aim < 0.03, aim.toFixed(3));
 // break with a real pull on the power bar
-const bar = await page.locator('#power').boundingBox(), portrait = await page.evaluate(() => document.body.classList.contains('portrait'));
+const bar = await page.evaluate(() => { const r = document.getElementById('power').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }), portrait = await page.evaluate(() => document.body.classList.contains('portrait'));
 const p0 = portrait ? { x: bar.x + bar.width - 8, y: bar.y + bar.height / 2 } : { x: bar.x + bar.width / 2, y: bar.y + 8 };
 const p1 = portrait ? { x: bar.x + 8, y: p0.y } : { x: p0.x, y: bar.y + bar.height - 8 };
 await drag(p0, p1, 10);
