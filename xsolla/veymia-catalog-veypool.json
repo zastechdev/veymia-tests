@@ -1,0 +1,1985 @@
+{
+ "virtual_currency": [
+  {
+   "sku": "veypool.gems",
+   "name": {
+    "en": "veypool gems"
+   },
+   "description": {
+    "en": "Gems for veypool: 8-Ball Pool. Spend them on looks and effects in this game; they never help you win."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 10,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "is_hard": true,
+   "prices": []
+  }
+ ],
+ "virtual_items": [
+  {
+   "sku": "veypool.supporter",
+   "name": {
+    "en": "Supporter Pack (veypool)"
+   },
+   "description": {
+    "en": "Gold looks for tables and cues, gold sparkle effect, 800 gems"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 361,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "one-time-pack",
+       "value": {
+        "en": "One-time pack"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.winter.pass",
+   "name": {
+    "en": "Winter Season Pass (veypool)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 365,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.winter.table.deluxe",
+   "name": {
+    "en": "Winter deluxe table (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 366,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.winter.cue.deluxe",
+   "name": {
+    "en": "Winter deluxe cue (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 367,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.winter.fx.gold",
+   "name": {
+    "en": "Golden winter effect (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 368,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.spring.pass",
+   "name": {
+    "en": "Spring Season Pass (veypool)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 369,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.spring.table.deluxe",
+   "name": {
+    "en": "Spring deluxe table (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 370,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.spring.cue.deluxe",
+   "name": {
+    "en": "Spring deluxe cue (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 371,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.spring.fx.gold",
+   "name": {
+    "en": "Golden spring effect (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 372,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.summer.pass",
+   "name": {
+    "en": "Summer Season Pass (veypool)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 373,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.summer.table.deluxe",
+   "name": {
+    "en": "Summer deluxe table (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 374,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.summer.cue.deluxe",
+   "name": {
+    "en": "Summer deluxe cue (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 375,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.summer.fx.gold",
+   "name": {
+    "en": "Golden summer effect (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 376,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.autumn.pass",
+   "name": {
+    "en": "Autumn Season Pass (veypool)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 377,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.autumn.table.deluxe",
+   "name": {
+    "en": "Autumn deluxe table (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 378,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.autumn.cue.deluxe",
+   "name": {
+    "en": "Autumn deluxe cue (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 379,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.autumn.fx.gold",
+   "name": {
+    "en": "Golden autumn effect (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 380,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.newyear.pass",
+   "name": {
+    "en": "New Year Season Pass (veypool)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 381,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.newyear.table.deluxe",
+   "name": {
+    "en": "New Year deluxe table (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 382,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.newyear.cue.deluxe",
+   "name": {
+    "en": "New Year deluxe cue (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 383,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.newyear.fx.gold",
+   "name": {
+    "en": "Golden new year effect (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 384,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.halloween.pass",
+   "name": {
+    "en": "Halloween Season Pass (veypool)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 385,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.halloween.table.deluxe",
+   "name": {
+    "en": "Halloween deluxe table (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 386,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.halloween.cue.deluxe",
+   "name": {
+    "en": "Halloween deluxe cue (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 387,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.halloween.fx.gold",
+   "name": {
+    "en": "Golden halloween effect (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 388,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.ramadan.pass",
+   "name": {
+    "en": "Ramadan Season Pass (veypool)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 389,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.ramadan.table.deluxe",
+   "name": {
+    "en": "Ramadan deluxe table (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 390,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.ramadan.cue.deluxe",
+   "name": {
+    "en": "Ramadan deluxe cue (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 391,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.ramadan.fx.gold",
+   "name": {
+    "en": "Golden ramadan effect (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 392,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.eid.pass",
+   "name": {
+    "en": "Eid al-Fitr Season Pass (veypool)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 393,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.eid.table.deluxe",
+   "name": {
+    "en": "Eid al-Fitr deluxe table (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 394,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.eid.cue.deluxe",
+   "name": {
+    "en": "Eid al-Fitr deluxe cue (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 395,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.eid.fx.gold",
+   "name": {
+    "en": "Golden eid al-fitr effect (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 396,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.eidadha.pass",
+   "name": {
+    "en": "Eid al-Adha Season Pass (veypool)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 397,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.eidadha.table.deluxe",
+   "name": {
+    "en": "Eid al-Adha deluxe table (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 398,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.eidadha.cue.deluxe",
+   "name": {
+    "en": "Eid al-Adha deluxe cue (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 399,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veypool.eidadha.fx.gold",
+   "name": {
+    "en": "Golden eid al-adha effect (veypool)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 400,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "virtual_currency_packages": [
+  {
+   "sku": "veypool.gems.500",
+   "name": {
+    "en": "500 gems (veypool)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 362,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veypool.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veypool.gems.1200",
+   "name": {
+    "en": "1,200 gems (veypool)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 363,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veypool.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veypool.gems.3500",
+   "name": {
+    "en": "3,500 gems (veypool)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veypool"
+   ],
+   "order": 364,
+   "image_url": "https://veymia.com/media/tile-veypool.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veypool.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  }
+ ],
+ "bundles": []
+}
