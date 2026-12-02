@@ -1,0 +1,1985 @@
+{
+ "virtual_currency": [
+  {
+   "sku": "veyludo.gems",
+   "name": {
+    "en": "veyludo gems"
+   },
+   "description": {
+    "en": "Gems for veyludo: Ludo. Spend them on looks and effects in this game; they never help you win."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 10,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "is_hard": true,
+   "prices": []
+  }
+ ],
+ "virtual_items": [
+  {
+   "sku": "veyludo.supporter",
+   "name": {
+    "en": "Supporter Pack (veyludo)"
+   },
+   "description": {
+    "en": "Gold looks for boards and dice, gold sparkle effect, 800 gems"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 361,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "one-time-pack",
+       "value": {
+        "en": "One-time pack"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.winter.pass",
+   "name": {
+    "en": "Winter Season Pass (veyludo)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 365,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.winter.board.deluxe",
+   "name": {
+    "en": "Winter deluxe board (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 366,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.winter.dice.deluxe",
+   "name": {
+    "en": "Winter deluxe dice (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 367,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.winter.fx.gold",
+   "name": {
+    "en": "Golden winter effect (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 368,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.spring.pass",
+   "name": {
+    "en": "Spring Season Pass (veyludo)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 369,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.spring.board.deluxe",
+   "name": {
+    "en": "Spring deluxe board (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 370,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.spring.dice.deluxe",
+   "name": {
+    "en": "Spring deluxe dice (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 371,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.spring.fx.gold",
+   "name": {
+    "en": "Golden spring effect (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 372,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.summer.pass",
+   "name": {
+    "en": "Summer Season Pass (veyludo)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 373,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.summer.board.deluxe",
+   "name": {
+    "en": "Summer deluxe board (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 374,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.summer.dice.deluxe",
+   "name": {
+    "en": "Summer deluxe dice (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 375,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.summer.fx.gold",
+   "name": {
+    "en": "Golden summer effect (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 376,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.autumn.pass",
+   "name": {
+    "en": "Autumn Season Pass (veyludo)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 377,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.autumn.board.deluxe",
+   "name": {
+    "en": "Autumn deluxe board (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 378,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.autumn.dice.deluxe",
+   "name": {
+    "en": "Autumn deluxe dice (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 379,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.autumn.fx.gold",
+   "name": {
+    "en": "Golden autumn effect (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 380,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.newyear.pass",
+   "name": {
+    "en": "New Year Season Pass (veyludo)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 381,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.newyear.board.deluxe",
+   "name": {
+    "en": "New Year deluxe board (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 382,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.newyear.dice.deluxe",
+   "name": {
+    "en": "New Year deluxe dice (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 383,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.newyear.fx.gold",
+   "name": {
+    "en": "Golden new year effect (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 384,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.halloween.pass",
+   "name": {
+    "en": "Halloween Season Pass (veyludo)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 385,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.halloween.board.deluxe",
+   "name": {
+    "en": "Halloween deluxe board (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 386,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.halloween.dice.deluxe",
+   "name": {
+    "en": "Halloween deluxe dice (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 387,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.halloween.fx.gold",
+   "name": {
+    "en": "Golden halloween effect (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 388,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.ramadan.pass",
+   "name": {
+    "en": "Ramadan Season Pass (veyludo)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 389,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.ramadan.board.deluxe",
+   "name": {
+    "en": "Ramadan deluxe board (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 390,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.ramadan.dice.deluxe",
+   "name": {
+    "en": "Ramadan deluxe dice (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 391,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.ramadan.fx.gold",
+   "name": {
+    "en": "Golden ramadan effect (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 392,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.eid.pass",
+   "name": {
+    "en": "Eid al-Fitr Season Pass (veyludo)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 393,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.eid.board.deluxe",
+   "name": {
+    "en": "Eid al-Fitr deluxe board (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 394,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.eid.dice.deluxe",
+   "name": {
+    "en": "Eid al-Fitr deluxe dice (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 395,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.eid.fx.gold",
+   "name": {
+    "en": "Golden eid al-fitr effect (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 396,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.eidadha.pass",
+   "name": {
+    "en": "Eid al-Adha Season Pass (veyludo)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 397,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.eidadha.board.deluxe",
+   "name": {
+    "en": "Eid al-Adha deluxe board (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 398,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.eidadha.dice.deluxe",
+   "name": {
+    "en": "Eid al-Adha deluxe dice (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 399,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veyludo.eidadha.fx.gold",
+   "name": {
+    "en": "Golden eid al-adha effect (veyludo)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 400,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "virtual_currency_packages": [
+  {
+   "sku": "veyludo.gems.500",
+   "name": {
+    "en": "500 gems (veyludo)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 362,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyludo.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyludo.gems.1200",
+   "name": {
+    "en": "1,200 gems (veyludo)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 363,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyludo.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veyludo.gems.3500",
+   "name": {
+    "en": "3,500 gems (veyludo)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veyludo"
+   ],
+   "order": 364,
+   "image_url": "https://veymia.com/media/tile-veyludo.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veyludo.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  }
+ ],
+ "bundles": []
+}
