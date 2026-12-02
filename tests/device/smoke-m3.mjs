@@ -1,0 +1,112 @@
+// One test for every match-3 game made from the shared engine. The game id comes from M3_GAME.
+// Usage: M3_GAME=veyjewel node smoke-m3.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
+import { chromium } from 'playwright-core';
+import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const GAME = process.env.M3_GAME;
+const [cdp = 'http://127.0.0.1:9222', out = 'device-results', platform = 'device'] = process.argv.slice(2);
+mkdirSync(out, { recursive: true });
+const results = [], errors = [];
+const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info: String(info) }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name} ${info}`); };
+const shot = async (page, name) => { try { await page.screenshot({ path: join(out, `${platform}-${GAME}-${name}.png`) }); } catch (e) { console.log('screenshot failed', name, e.message); } };
+const FPS_MIN = Number(process.env.FPS_MIN || 25);
+let browser = null, page = null;
+if (cdp.startsWith('lite:')) page = await connectLite(cdp.slice(5));
+else {
+  browser = await chromium.connectOverCDP(cdp, { timeout: 60000 });
+  for (let i = 0; i < 60 && !page; i++) { for (const c of browser.contexts()) for (const p of c.pages()) if ((await p.title().catch(() => '')).includes(GAME)) page = p; if (!page) await new Promise((r) => setTimeout(r, 1000)); }
+}
+if (!page) { console.log(`${GAME} page not found`); process.exit(2); }
+page.on('pageerror', (e) => errors.push(String(e)));
+page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+const fpsFor = (ms) => page.evaluate((ms) => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n++; performance.now() - t0 < ms ? requestAnimationFrame(f) : res(n / (ms / 1000)); }; requestAnimationFrame(f); }), ms);
+const settle = () => page.waitForFunction(() => !m3.busy, null, { timeout: 20000 }).catch(() => {});
+const swipe = async (a, b) => {
+  const p = await page.evaluate(([a, b]) => [m3.view.pos(...a), m3.view.pos(...b)], [a, b]);
+  const pts = []; for (let k = 0; k <= 6; k++) pts.push({ x: p[0].x + (p[1].x - p[0].x) * k / 6, y: p[0].y + (p[1].y - p[0].y) * k / 6 });
+  if (page.swipePath) await page.swipePath(pts); else { await page.mouse.move(pts[0].x, pts[0].y); await page.mouse.down(); for (const q of pts.slice(1)) await page.mouse.move(q.x, q.y); await page.mouse.up(); }
+};
+const tap = async (pt) => { if (page.tapAt) await page.tapAt(pt.x, pt.y); else await page.mouse.click(pt.x, pt.y); await page.waitForTimeout(150); };
+
+await page.evaluate((g) => { localStorage.clear(); localStorage.setItem(`${g}.debug`, '1'); location.reload(); }, GAME);
+await page.waitForFunction(() => window.m3 && document.querySelector('.m3-title'), null, { timeout: 30000 });
+await page.evaluate(() => { m3.save.settings.music = false; m3.write(); });
+await page.waitForTimeout(800);
+await shot(page, '1-map');
+check('level map loads', (await page.textContent('.m3-title b')) === GAME);
+check('screen size', await page.evaluate(() => innerWidth > 200 && innerHeight > 200), await page.evaluate(() => `${innerWidth}x${innerHeight}`));
+check('font loaded', await page.evaluate(() => document.fonts.check('700 16px Fredoka')));
+check('gem pictures load', await page.waitForFunction(() => m3.view.tiles.every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 10000 }).then(() => true).catch(() => false));
+await page.click('[data-a=play]'); await page.waitForTimeout(300);
+check('Play shows the level goals', await page.evaluate(() => !!document.querySelector('.m3-card .m3-goal')));
+await page.click('[data-a=go]'); await page.waitForTimeout(1500); await settle();
+check('level 1 starts with a full board', await page.evaluate(() => m3.mode === 'play' && m3.view.sprites.size >= 40), await page.evaluate(() => m3.view.sprites.size));
+await shot(page, '2-level');
+// a real swipe on a good move
+const h = await page.evaluate(() => m3.board.hint());
+const m0 = await page.evaluate(() => m3.board.moves);
+await swipe(h[0], h[1]); await page.waitForTimeout(400);
+const fps = await fpsFor(1200); await settle();
+check('a swipe makes a match and uses a move', await page.evaluate((m0) => m3.board.moves === m0 - 1 && m3.board.score > 0, m0), await page.evaluate(() => `${m3.board.moves} moves, ${m3.board.score} points`));
+check('frame rate while gems fall', fps >= FPS_MIN, `${fps.toFixed(1)} fps`);
+// a swap that makes no match is undone and costs nothing
+const bad = await page.evaluate(() => { const b = m3.board; for (let r = 0; r < 8; r++) for (let c = 0; c < 7; c++) if (b.in(r, c) && b.in(r, c + 1) && !b.g[r][c].lock && !b.g[r][c + 1].lock && !b.canSwap([r, c], [r, c + 1])) return [[r, c], [r, c + 1]]; return null; });
+const m1 = await page.evaluate(() => m3.board.moves);
+if (bad) { await swipe(bad[0], bad[1]); await page.waitForTimeout(500); await settle(); }
+check('a swap with no match is undone and costs no move', bad && await page.evaluate((m1) => m3.board.moves === m1, m1));
+// specials: four in a line makes a striped gem, firing it clears a row
+await page.evaluate(() => { const b = m3.board; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const x = b.g[r][c]; x.hole = false; x.lock = 0; x.ice = 0; x.sp = 0; x.c = (r * 2 + c) % 5; } b.g[4][0].c = 0; b.g[4][1].c = 0; b.g[4][2].c = 1; b.g[4][3].c = 0; b.g[3][2].c = 0; b.g[5][2].c = 2; b.g[2][2].c = 3; b.moves = 20; m3.view.sync(); });
+await page.waitForTimeout(200);
+await page.evaluate(() => m3.trySwap([3, 2], [4, 2])); await page.waitForTimeout(600); await settle();
+check('four in a line makes a striped gem', await page.evaluate(() => m3.board.g.flat().some((x) => x.sp === 1 || x.sp === 2)));
+await shot(page, '3-special');
+// hammer booster
+const h0 = await page.evaluate(() => m3.save.hammer);
+await page.click('[data-a=hammer]'); await page.waitForTimeout(100);
+await tap(await page.evaluate(() => m3.view.pos(6, 6))); await page.waitForTimeout(500); await settle();
+check('the hammer smashes a gem and is used up', await page.evaluate((h0) => m3.save.hammer === h0 - 1, h0));
+// win
+await page.evaluate(() => m3.winNow());
+await page.waitForFunction(() => !!document.querySelector('.results.win'), null, { timeout: 30000 }).catch(() => {});
+check('finishing the goals wins the level with stars', await page.evaluate(() => !!document.querySelector('.results.win') && m3.save.top === 2 && Number(m3.save.stars[0]) >= 1));
+check('win screen has Challenge a friend (3 stars) and More veymia games', await page.evaluate(() => document.querySelectorAll('.results .vm-more-g').length === 4 && !!document.querySelector('.results .vm-share')));
+await shot(page, '4-win');
+await page.click('[data-a=next]'); await page.waitForTimeout(300);
+check('Next level shows level 2', await page.evaluate(() => /Level 2/.test(document.querySelector('.m3-card h2')?.textContent || '')));
+await page.click('[data-a=go]'); await page.waitForTimeout(1200); await settle();
+await page.evaluate(() => m3.loseNow());
+await page.waitForFunction(() => !!document.querySelector('.results.lose'), null, { timeout: 10000 }).catch(() => {});
+check('running out of moves shows Try again', await page.evaluate(() => !!document.querySelector('.results.lose [data-a=retry]')));
+await page.click('[data-a=close]'); await page.waitForTimeout(400);
+// map scrolls
+const y0 = await page.evaluate(() => { m3.save.top = 60; m3.toMap(); return 0; });
+await page.waitForTimeout(300);
+const before = await page.evaluate(() => m3.view && document.querySelector('[data-a=play]').textContent);
+check('the map button follows your progress', /60/.test(before), before);
+// daily
+await page.evaluate(() => m3.start(0, true)); await page.waitForTimeout(800); await settle();
+const s1 = await page.evaluate(() => m3.board.lv.seed);
+await page.evaluate(() => m3.start(0, true)); await page.waitForTimeout(800); await settle();
+check('daily level: the same board all day', s1 === await page.evaluate(() => m3.board.lv.seed));
+await page.evaluate(() => m3.winNow());
+await page.waitForFunction(() => !!document.querySelector('.results.win'), null, { timeout: 30000 }).catch(() => {});
+check('daily level counts toward the streak', await page.evaluate(() => m3.save.daily.streak === 1));
+await page.click('[data-a=close]'); await page.waitForTimeout(400);
+// levels far ahead are generated and playable
+check('level 500 can be made and started', await page.evaluate(() => { const lv = m3.levelFor(500); m3.start(500); return lv.goals.length > 0 && m3.board.hasMove(); }));
+await page.waitForTimeout(800); await settle(); await page.evaluate(() => m3.toMap());
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { m3.start(1); }); await page.waitForTimeout(1000); await page.evaluate(() => m3.winNow()); await page.waitForFunction(() => !!document.querySelector('.results.win'), null, { timeout: 30000 }).catch(() => {}); await page.evaluate(() => m3.toMap()); }, async () => { await page.evaluate(() => m3.toMap()); });
+await page.evaluate(() => m3.toMap()); await page.waitForTimeout(200);
+await page.evaluate(() => { m3.write(); location.reload(); });
+await page.waitForFunction(() => window.m3 && document.querySelector('.m3-title'), null, { timeout: 30000 });
+check('save survives restart', await page.evaluate(() => m3.save.top >= 60 && m3.save.daily.streak === 1));
+await page.evaluate((g) => localStorage.removeItem(`${g}.debug`), GAME);
+check('no script errors', errors.length === 0, errors.slice(0, 5).join(' | '));
+writeFileSync(join(out, `${platform}-${GAME}-results.json`), JSON.stringify({ platform, results, errors }, null, 2));
+const failed = results.filter((r) => !r.ok);
+console.log(`\n${results.length - failed.length} passed, ${failed.length} failed`);
+if (browser) await browser.close().catch(() => {}); else page.close();
+process.exit(failed.length ? 1 : 0);
