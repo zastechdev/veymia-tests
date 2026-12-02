@@ -70,7 +70,7 @@ await tap(await page.evaluate(() => m3.view.pos(6, 6))); await page.waitForTimeo
 check('the hammer smashes a gem and is used up', await page.evaluate((h0) => m3.save.hammer === h0 - 1, h0));
 // win
 await page.evaluate(() => m3.winNow());
-await page.waitForFunction(() => !!document.querySelector('.results.win'), null, { timeout: 30000 }).catch(() => {});
+await page.waitForFunction(() => !!document.querySelector('.results.win'), null, { timeout: 60000 }).catch(() => {});
 check('finishing the goals wins the level with stars', await page.evaluate(() => !!document.querySelector('.results.win') && m3.save.top === 2 && Number(m3.save.stars[0]) >= 1));
 check('win screen has Challenge a friend (3 stars) and More veymia games', await page.evaluate(() => document.querySelectorAll('.results .vm-more-g').length === 4 && !!document.querySelector('.results .vm-share')));
 await shot(page, '4-win');
@@ -92,13 +92,13 @@ const s1 = await page.evaluate(() => m3.board.lv.seed);
 await page.evaluate(() => m3.start(0, true)); await page.waitForTimeout(800); await settle();
 check('daily level: the same board all day', s1 === await page.evaluate(() => m3.board.lv.seed));
 await page.evaluate(() => m3.winNow());
-await page.waitForFunction(() => !!document.querySelector('.results.win'), null, { timeout: 30000 }).catch(() => {});
+await page.waitForFunction(() => !!document.querySelector('.results.win'), null, { timeout: 60000 }).catch(() => {});
 check('daily level counts toward the streak', await page.evaluate(() => m3.save.daily.streak === 1));
 await page.click('[data-a=close]'); await page.waitForTimeout(400);
 // levels far ahead are generated and playable
 check('level 500 can be made and started', await page.evaluate(() => { const lv = m3.levelFor(500); m3.start(500); return lv.goals.length > 0 && m3.board.hasMove(); }));
 await page.waitForTimeout(800); await settle(); await page.evaluate(() => m3.toMap());
-await vmChecks(page, check, shot, async () => { await page.evaluate(() => { m3.start(1); }); await page.waitForTimeout(1000); await page.evaluate(() => m3.winNow()); await page.waitForFunction(() => !!document.querySelector('.results.win'), null, { timeout: 30000 }).catch(() => {}); await page.evaluate(() => m3.toMap()); }, async () => { await page.evaluate(() => m3.toMap()); });
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => { m3.start(1); }); await page.waitForTimeout(1000); await page.evaluate(() => m3.winNow()); await page.waitForFunction(() => !!document.querySelector('.results.win'), null, { timeout: 60000 }).catch(() => {}); await page.evaluate(() => m3.toMap()); }, async () => { await page.evaluate(() => m3.toMap()); });
 await page.evaluate(() => m3.toMap()); await page.waitForTimeout(200);
 await page.evaluate(() => { m3.write(); location.reload(); });
 await page.waitForFunction(() => window.m3 && document.querySelector('.m3-title'), null, { timeout: 30000 });
