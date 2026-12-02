@@ -53,9 +53,11 @@ await shot(page, '2-start');
 // a real tap on the dice
 const dice = await page.evaluate(() => ({ x: vl.view.dx, y: vl.view.dy }));
 await tap(dice);
+// read at once: after a roll without a 6 the computer plays next and rolls too
+const r1 = await page.evaluate(() => ({ rolls: vl.game.rolls, dice: vl.game.dice }));
 await page.waitForTimeout(700);
 s = await st();
-check('tapping the dice rolls it', await page.evaluate(() => vl.game.rolls === 1 && vl.game.dice >= 1 && vl.game.dice <= 6), `dice ${s.dice}`);
+check('tapping the dice rolls it', r1.rolls >= 1 && r1.dice >= 1 && r1.dice <= 6, `rolls ${r1.rolls} dice ${r1.dice}`);
 await idle();
 // rules
 await page.evaluate(() => { vl.start('cpu', 0); }); await page.waitForTimeout(300);
