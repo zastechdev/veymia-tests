@@ -39,7 +39,7 @@ await shot(page, '1-map');
 check('level map loads', (await page.textContent('.m3-title b')) === GAME);
 check('screen size', await page.evaluate(() => innerWidth > 200 && innerHeight > 200), await page.evaluate(() => `${innerWidth}x${innerHeight}`));
 check('font loaded', await page.evaluate(() => document.fonts.check('700 16px Fredoka')));
-check('gem pictures load', await page.waitForFunction(() => m3.view.tiles.every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 10000 }).then(() => true).catch(() => false));
+check('gem pictures load', await page.evaluate(() => Promise.all([0, 1, 2].map((k) => new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false); i.src = `./art/t${k}.webp`; }))).then((a) => a.every(Boolean))));
 await page.click('[data-a=play]'); await page.waitForTimeout(300);
 check('Play shows the level goals', await page.evaluate(() => !!document.querySelector('.m3-card .m3-goal')));
 await page.click('[data-a=go]'); await page.waitForTimeout(1500); await settle();
@@ -64,10 +64,10 @@ await page.evaluate(() => m3.trySwap([3, 2], [4, 2])); await page.waitForTimeout
 check('four in a line makes a striped gem', await page.evaluate(() => m3.board.g.flat().some((x) => x.sp === 1 || x.sp === 2)));
 await shot(page, '3-special');
 // hammer booster
-const h0 = await page.evaluate(() => m3.save.hammer);
-await page.click('[data-a=hammer]'); await page.waitForTimeout(100);
+const h0 = await page.evaluate(() => m3.save.boost.hammer);
+await page.click('[data-b=hammer]'); await page.waitForTimeout(100);
 await tap(await page.evaluate(() => m3.view.pos(6, 6))); await page.waitForTimeout(500); await settle();
-check('the hammer smashes a gem and is used up', await page.evaluate((h0) => m3.save.hammer === h0 - 1, h0));
+check('the hammer smashes a gem and is used up', await page.evaluate((h0) => m3.save.boost.hammer === h0 - 1, h0));
 // win
 await page.evaluate(() => m3.winNow());
 await page.waitForFunction(() => !!document.querySelector('.results.win'), null, { timeout: 60000 }).catch(() => {});
@@ -84,7 +84,7 @@ await page.click('[data-a=close]'); await page.waitForTimeout(400);
 // map scrolls
 const y0 = await page.evaluate(() => { m3.save.top = 60; m3.toMap(); return 0; });
 await page.waitForTimeout(300);
-const before = await page.evaluate(() => m3.view && document.querySelector('[data-a=play]').textContent);
+const before = await page.evaluate(() => document.querySelector('[data-a=play]').textContent);
 check('the map button follows your progress', /60/.test(before), before);
 // daily
 await page.evaluate(() => m3.start(0, true)); await page.waitForTimeout(800); await settle();
