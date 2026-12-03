@@ -3,6 +3,7 @@
 // Usage: node smoke-veykart.mjs <cdp-url | lite:<cdp-url>> <results-dir> <platform>
 import { chromium } from 'playwright-core';
 import { connectLite } from './cdp-lite.mjs';
+import { vmChecks } from './vm-checks.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -86,6 +87,9 @@ await shot(page, '6-trial');
 await page.evaluate(() => { vk.skipCount(); vk.auto = true; }); await page.waitForTimeout(300); await page.evaluate(() => { for (let i = 0; i < 300 && vk.phase !== 'done'; i++) vk.sim(1); });
 await page.waitForFunction(() => /best|Finished/i.test(document.querySelector('#ui h1')?.textContent || ''), null, { timeout: 10000 }).catch(() => {});
 check('Time Trial saves a best time', await page.evaluate(() => vk.save.best && vk.save.best['Sunset Speedway'] > 0));
+// veymia: season banner, daily gift, season rewards, shop, looks (points come from finishing a race)
+await page.evaluate(() => { vk.auto = false; vk.showMenu(); });
+await vmChecks(page, check, shot, async () => { await page.evaluate(() => vk.startRace(0, 'trial')); await raceReady(); await page.evaluate(() => { vk.skipCount(); vk.auto = true; }); await page.waitForTimeout(300); await page.evaluate(() => { for (let i = 0; i < 300 && vk.phase !== 'done'; i++) vk.sim(1); vk.auto = false; vk.showMenu(); }); }, async () => { await page.evaluate(() => vk.showMenu()); });
 // the save survives a restart
 await page.evaluate(() => location.reload()); await ready();
 check('save survives restart', await page.evaluate(() => vk.save.kart === 'kart-oopi' && vk.save.best['Sunset Speedway'] > 0));
