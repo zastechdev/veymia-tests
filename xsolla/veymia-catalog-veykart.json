@@ -1,0 +1,1985 @@
+{
+ "virtual_currency": [
+  {
+   "sku": "veykart.gems",
+   "name": {
+    "en": "veykart gems"
+   },
+   "description": {
+    "en": "Gems for veykart: Kart Racer. Spend them on looks and effects in this game; they never help you win."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 10,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "is_hard": true,
+   "prices": []
+  }
+ ],
+ "virtual_items": [
+  {
+   "sku": "veykart.supporter",
+   "name": {
+    "en": "Supporter Pack (veykart)"
+   },
+   "description": {
+    "en": "Gold looks for karts and boost trails, gold sparkle effect, 800 gems"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 361,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "one-time-pack",
+       "value": {
+        "en": "One-time pack"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.winter.pass",
+   "name": {
+    "en": "Winter Season Pass (veykart)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 365,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.winter.kart.deluxe",
+   "name": {
+    "en": "Winter deluxe kart paint (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 366,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.winter.trail.deluxe",
+   "name": {
+    "en": "Winter deluxe boost trail (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 367,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.winter.fx.gold",
+   "name": {
+    "en": "Golden winter effect (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Winter."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 368,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.spring.pass",
+   "name": {
+    "en": "Spring Season Pass (veykart)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 369,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.spring.kart.deluxe",
+   "name": {
+    "en": "Spring deluxe kart paint (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 370,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.spring.trail.deluxe",
+   "name": {
+    "en": "Spring deluxe boost trail (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 371,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.spring.fx.gold",
+   "name": {
+    "en": "Golden spring effect (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Spring."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 372,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.summer.pass",
+   "name": {
+    "en": "Summer Season Pass (veykart)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 373,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.summer.kart.deluxe",
+   "name": {
+    "en": "Summer deluxe kart paint (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 374,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.summer.trail.deluxe",
+   "name": {
+    "en": "Summer deluxe boost trail (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 375,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.summer.fx.gold",
+   "name": {
+    "en": "Golden summer effect (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Summer."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 376,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.autumn.pass",
+   "name": {
+    "en": "Autumn Season Pass (veykart)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 377,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.autumn.kart.deluxe",
+   "name": {
+    "en": "Autumn deluxe kart paint (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 378,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.autumn.trail.deluxe",
+   "name": {
+    "en": "Autumn deluxe boost trail (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 379,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.autumn.fx.gold",
+   "name": {
+    "en": "Golden autumn effect (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Autumn."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 380,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.newyear.pass",
+   "name": {
+    "en": "New Year Season Pass (veykart)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 381,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.newyear.kart.deluxe",
+   "name": {
+    "en": "New Year deluxe kart paint (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 382,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.newyear.trail.deluxe",
+   "name": {
+    "en": "New Year deluxe boost trail (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 383,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.newyear.fx.gold",
+   "name": {
+    "en": "Golden new year effect (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: New Year."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 384,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.halloween.pass",
+   "name": {
+    "en": "Halloween Season Pass (veykart)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 385,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.halloween.kart.deluxe",
+   "name": {
+    "en": "Halloween deluxe kart paint (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 386,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.halloween.trail.deluxe",
+   "name": {
+    "en": "Halloween deluxe boost trail (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 387,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.halloween.fx.gold",
+   "name": {
+    "en": "Golden halloween effect (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Halloween."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 388,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.ramadan.pass",
+   "name": {
+    "en": "Ramadan Season Pass (veykart)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 389,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.ramadan.kart.deluxe",
+   "name": {
+    "en": "Ramadan deluxe kart paint (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 390,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.ramadan.trail.deluxe",
+   "name": {
+    "en": "Ramadan deluxe boost trail (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 391,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.ramadan.fx.gold",
+   "name": {
+    "en": "Golden ramadan effect (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Ramadan."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 392,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.eid.pass",
+   "name": {
+    "en": "Eid al-Fitr Season Pass (veykart)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 393,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.eid.kart.deluxe",
+   "name": {
+    "en": "Eid al-Fitr deluxe kart paint (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 394,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.eid.trail.deluxe",
+   "name": {
+    "en": "Eid al-Fitr deluxe boost trail (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 395,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.eid.fx.gold",
+   "name": {
+    "en": "Golden eid al-fitr effect (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Fitr."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 396,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.eidadha.pass",
+   "name": {
+    "en": "Eid al-Adha Season Pass (veykart)"
+   },
+   "description": {
+    "en": "Gold reward column for this season: 2 deluxe looks, 180 gems, golden effect Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 397,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 2.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "season-pass",
+       "value": {
+        "en": "Season pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.eidadha.kart.deluxe",
+   "name": {
+    "en": "Eid al-Adha deluxe kart paint (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 398,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.eidadha.trail.deluxe",
+   "name": {
+    "en": "Eid al-Adha deluxe boost trail (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 399,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sku": "veykart.eidadha.fx.gold",
+   "name": {
+    "en": "Golden eid al-adha effect (veykart)"
+   },
+   "description": {
+    "en": "Also in the Season Pass Season: Eid al-Adha."
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 400,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.49,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": [],
+   "is_show_in_store": true,
+   "inventory_options": {
+    "consumable": false,
+    "expiration_period": null
+   },
+   "limits": {
+    "per_user": 1,
+    "per_item": null
+   },
+   "attributes": [
+    {
+     "external_id": "kind",
+     "name": {
+      "en": "Kind"
+     },
+     "values": [
+      {
+       "external_id": "deluxe-look",
+       "value": {
+        "en": "Deluxe look"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "virtual_currency_packages": [
+  {
+   "sku": "veykart.gems.500",
+   "name": {
+    "en": "500 gems (veykart)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 362,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 0.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veykart.gems",
+     "quantity": 500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veykart.gems.1200",
+   "name": {
+    "en": "1,200 gems (veykart)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 363,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 1.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veykart.gems",
+     "quantity": 1200
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  },
+  {
+   "sku": "veykart.gems.3500",
+   "name": {
+    "en": "3,500 gems (veykart)"
+   },
+   "description": {
+    "en": "Gems to spend on looks in this game"
+   },
+   "is_enabled": true,
+   "is_free": false,
+   "groups": [
+    "veykart"
+   ],
+   "order": 364,
+   "image_url": "https://veymia.com/media/tile-veykart.webp",
+   "prices": [
+    {
+     "amount": 4.99,
+     "currency": "USD",
+     "is_enabled": true,
+     "is_default": true
+    }
+   ],
+   "vc_prices": null,
+   "content": [
+    {
+     "sku": "veykart.gems",
+     "quantity": 3500
+    }
+   ],
+   "limits": {
+    "per_user": null,
+    "per_item": null
+   },
+   "is_show_in_store": true
+  }
+ ],
+ "bundles": []
+}
