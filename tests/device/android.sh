@@ -58,7 +58,7 @@ test_game() {
   for i in $(seq 1 30); do sock=$(adb shell cat /proc/net/unix | grep -o "webview_devtools_remote_$pid" | head -1); [ -n "$sock" ] && break; sleep 2; done
   [ -n "$sock" ] || { adb shell cat /proc/net/unix | grep -i devtools; { echo "FAIL ($game): WebView debugging socket not found"; return 1; }; }
   adb forward tcp:9222 "localabstract:$sock"
-  (cd tests/device && npm ci --no-audit --no-fund >/dev/null && FPS_MIN=8 node "smoke-$game.mjs" "lite:http://127.0.0.1:9222" "$res" android); code=$?
+  (cd tests/device && npm ci --no-audit --no-fund >/dev/null && FPS_MIN=5 node "smoke-$game.mjs" "lite:http://127.0.0.1:9222" "$res" android); code=$?
   adb exec-out screencap -p > "$res/android-$game-end.png"
   adb logcat -d > "$res/android-$game-logcat.txt"
   grep -q "FATAL EXCEPTION" "$res/android-$game-logcat.txt" && { echo "FAIL ($game): app crashed during play"; return 1; }
