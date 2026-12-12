@@ -1,0 +1,54 @@
+# Puts a web release of play.veymia.com live from the private zastechdev/veymia-games repo. Started by hand only.
+# The source is checked out at run time and is never stored or uploaded here: no branch, no artifact.
+# One Cloudflare Pages deployment per run (a direct upload, not a Cloudflare build).
+# Secrets (Settings > Secrets and variables > Actions):
+#   GAMES_TOKEN            fine-grained token, read-only Contents on zastechdev/veymia-games
+#   CLOUDFLARE_API_TOKEN   Account: Cloudflare Pages Edit, Workers Scripts Edit, D1 Edit
+name: web-release
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch of veymia-games
+        default: combined-release
+permissions:
+  contents: read
+concurrency: { group: web-release, cancel-in-progress: false }
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_ACCOUNT_ID: c92b0abea35405fbf0eedee3ab3c21b0
+    steps:
+      - name: Check the secrets are there
+        env: { G: "${{ secrets.GAMES_TOKEN }}", C: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: |
+          [ -n "$G" ] || { echo "Add the GAMES_TOKEN secret"; bad=1; }
+          [ -n "$C" ] || { echo "Add the CLOUDFLARE_API_TOKEN secret"; bad=1; }
+          [ -z "${bad:-}" ]
+      - uses: actions/checkout@v4
+        with: { repository: zastechdev/veymia-games, ref: "${{ inputs.ref }}", token: "${{ secrets.GAMES_TOKEN }}", persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build every game, the server code and the rooms Worker
+        run: bash scripts/release-pack.sh > /dev/null
+      - name: Keep the live Windows and Android files
+        run: node scripts/keep-live.mjs release/out
+      - name: Rooms Worker (online Ludo and 8-ball pool)
+        working-directory: release/rooms
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: npx -y wrangler@4 deploy
+      - name: play.veymia.com
+        working-directory: release
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: npx -y wrangler@4 pages deploy out --project-name veymia-play --branch main --commit-dirty=true
+      - name: Quick check of the live site
+        run: |
+          sleep 20
+          for p in veyforge/ veyludo/ veyword/ veypool/ veyking/ api/shop/config; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0 veymia-release-check' "https://play.veymia.com/$p")
+            echo "$p $code"; [ "$code" = 200 ] || bad=1
+          done
+          [ -z "${bad:-}" ]
