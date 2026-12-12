@@ -1,0 +1,23 @@
+# Checks that online rooms (Ludo and 8-ball pool) on play.veymia.com answer. Started by hand only; reads nothing private.
+name: rooms-check
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Plain request to a room
+        run: |
+          for p in ludo pool; do
+            echo "== $p"; curl -s -i -A 'Mozilla/5.0 rooms-check' -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' --max-time 10 "https://play.veymia.com/api/$p/CHK$((RANDOM%90+10))?pid=ci-check&name=Check&size=2&create=1" | head -20; echo
+          done
+      - name: WebSocket to a Ludo room
+        run: |
+          node -e '
+          const ws = new WebSocket("wss://play.veymia.com/api/ludo/CK"+Math.floor(100+Math.random()*899)+"?pid=ci-check&name=Check&size=2&create=1");
+          const t = setTimeout(() => { console.log("no answer in 10 s"); process.exit(1); }, 10000);
+          ws.onopen = () => console.log("open");
+          ws.onmessage = (e) => { console.log("message", String(e.data).slice(0, 200)); clearTimeout(t); ws.send(JSON.stringify({ t: "leave" })); ws.close(); process.exit(0); };
+          ws.onerror = (e) => console.log("error", e.message || "");
+          ws.onclose = (e) => { console.log("closed", e.code, e.reason); process.exit(1); };'
