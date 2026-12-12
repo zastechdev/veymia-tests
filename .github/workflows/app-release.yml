@@ -1,0 +1,105 @@
+# Updates the installed Windows and Android apps for the games named, and puts it live on play.veymia.com.
+# Started by hand only. The source is checked out at run time; the built apps pass between the two jobs as a
+# one-day build file that is deleted after the deploy. One Cloudflare Pages deployment per run.
+#   Windows: signed installers (installed apps update themselves; new downloads get the new version)
+#   Android: live-update files (installed apps switch to the new version the next time they open)
+# Secrets (Settings > Secrets and variables > Actions):
+#   GAMES_TOKEN                          read-only Contents on zastechdev/veymia-games
+#   CLOUDFLARE_API_TOKEN                 Account: Cloudflare Pages Edit, Workers Scripts Edit, D1 Edit
+#   TAURI_SIGNING_PRIVATE_KEY            the Windows update key (the .key file made by "tauri signer generate")
+#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD   its password
+name: app-release
+on:
+  workflow_dispatch:
+    inputs:
+      games:
+        description: Games to update
+        default: veyforge veyword veyludo veyking veypool
+      ref:
+        description: Branch of veymia-games
+        default: combined-release
+      deploy:
+        description: Put it live (no = build and check only, nothing uploaded)
+        type: boolean
+        default: true
+permissions: { contents: read }
+concurrency: { group: web-release, cancel-in-progress: false }
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: bash } }
+    env:
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+    steps:
+      - name: Check the secrets are there
+        env: { G: "${{ secrets.GAMES_TOKEN }}" }
+        run: |
+          [ -n "$G" ] || { echo "Add the GAMES_TOKEN secret"; bad=1; }
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            if [ "${{ inputs.deploy }}" = true ]; then echo "Add the TAURI_SIGNING_PRIVATE_KEY secret"; bad=1
+            else echo "No Windows update key yet: this check-only run signs with a throwaway test key"; echo "TEST_KEY=1" >> "$GITHUB_ENV"; fi
+          fi
+          [ -z "${bad:-}" ]
+      - run: git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with: { repository: zastechdev/veymia-games, ref: "${{ inputs.ref }}", token: "${{ secrets.GAMES_TOKEN }}", persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        with: { path: "~/.cargo/registry", key: "cargo-registry-v1" }
+      - name: Shared packages
+        run: npm ci --no-audit --no-fund
+      - name: Throwaway test key (check-only runs without the real key)
+        if: env.TEST_KEY == '1'
+        run: |
+          g=$(echo ${{ inputs.games }} | cut -d' ' -f1); (cd "$g" && npm ci --no-audit --no-fund && npx tauri signer generate --ci -p test -w "$RUNNER_TEMP/test.key" -f > /dev/null)
+          echo "TAURI_SIGNING_PRIVATE_KEY=$RUNNER_TEMP/test.key" >> "$GITHUB_ENV"; echo "TAURI_SIGNING_PRIVATE_KEY_PASSWORD=test" >> "$GITHUB_ENV"
+      - name: Build and sign the Windows apps
+        run: bash scripts/app-windows.sh ${{ inputs.games }}
+      - uses: actions/upload-artifact@v4
+        with: { name: windows-apps, path: app-stage, retention-days: 1 }
+
+  deploy:
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_ACCOUNT_ID: c92b0abea35405fbf0eedee3ab3c21b0
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: zastechdev/veymia-games, ref: "${{ inputs.ref }}", token: "${{ secrets.GAMES_TOKEN }}", persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Shared packages
+        run: npm ci --no-audit --no-fund
+      - name: Build every game and the server code
+        run: bash scripts/release-pack.sh
+      - uses: actions/download-artifact@v4
+        with: { name: windows-apps, path: release/out }
+      - name: Android live updates
+        run: bash scripts/app-android.sh ${{ inputs.games }}
+      - name: Keep the other live Windows and Android files
+        run: node scripts/keep-live.mjs release/out
+      - name: Download checksums
+        run: cd release/out/downloads && sha256sum ./*.apk ./*.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: play.veymia.com
+        if: inputs.deploy
+        working-directory: release
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}" }
+        run: npx -y wrangler@4 pages deploy out --project-name veymia-play --branch main --commit-dirty=true
+      - name: Quick check of the live update files
+        if: inputs.deploy
+        run: |
+          sleep 20
+          for g in ${{ inputs.games }}; do for k in android windows; do
+            m=$(curl -fsS -A 'Mozilla/5.0 app-release-check' "https://play.veymia.com/updates/$g/$k.json")
+            u=$(echo "$m" | jq -r 'if .url then .url else .platforms["windows-x86_64"].url end')
+            c=$(curl -s -o /dev/null -w '%{http_code}' -I -A 'Mozilla/5.0 app-release-check' "$u"); echo "$g $k $(echo "$m" | jq -r .version) $c"; [ "$c" = 200 ] || bad=1
+          done; done
+          [ -z "${bad:-}" ]
+      - uses: geekyeggo/delete-artifact@v5
+        if: always()
+        with: { name: windows-apps, failOnError: false }
