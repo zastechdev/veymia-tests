@@ -7,17 +7,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Plain request to a room
-        run: |
-          for p in ludo pool; do
-            echo "== $p"; curl -s -i -A 'Mozilla/5.0 rooms-check' -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' --max-time 10 "https://play.veymia.com/api/$p/CHK$((RANDOM%90+10))?pid=ci-check&name=Check&size=2&create=1" | head -20; echo
-          done
-      - name: WebSocket to a Ludo room
+      - name: Open a Ludo room and an 8-ball pool room, then leave
         run: |
           node -e '
-          const ws = new WebSocket("wss://play.veymia.com/api/ludo/CK"+Math.floor(100+Math.random()*899)+"?pid=ci-check&name=Check&size=2&create=1");
-          const t = setTimeout(() => { console.log("no answer in 10 s"); process.exit(1); }, 10000);
-          ws.onopen = () => console.log("open");
-          ws.onmessage = (e) => { console.log("message", String(e.data).slice(0, 200)); clearTimeout(t); ws.send(JSON.stringify({ t: "leave" })); ws.close(); process.exit(0); };
-          ws.onerror = (e) => console.log("error", e.message || "");
-          ws.onclose = (e) => { console.log("closed", e.code, e.reason); process.exit(1); };'
+          const rnd = (abc, n) => Array.from({ length: n }, () => abc[Math.floor(Math.random() * abc.length)]).join("");
+          const pid = rnd("abcdefghijklmnopqrstuvwxyz0123456789", 20);
+          const urls = {
+            ludo: "wss://play.veymia.com/api/ludo/" + rnd("ABCDEFGHJKMNPQRSTUVWXYZ23456789", 5) + "?pid=" + pid + "&name=Check&size=2&create=1",
+            pool: "wss://play.veymia.com/api/pool/" + rnd("ABCDEFGHJKMNPQRSTUVWXYZ23456789", 6) + "?create=1&name=Check",
+          };
+          let bad = 0;
+          const one = (name) => new Promise((done) => {
+            const ws = new WebSocket(urls[name]);
+            const t = setTimeout(() => { console.log(name, "no answer in 10 s"); bad = 1; done(); }, 10000);
+            ws.onmessage = (e) => { console.log(name, "answered:", String(e.data).slice(0, 160)); if (String(e.data).includes("error")) bad = 1; clearTimeout(t); try { ws.send(JSON.stringify({ t: "leave" })); ws.close(1000); } catch {} done(); };
+            ws.onclose = (e) => { clearTimeout(t); if (e.code !== 1000) { console.log(name, "closed", e.code, e.reason); bad = 1; } done(); };
+          });
+          (async () => { await one("ludo"); await one("pool"); process.exit(bad); })();'
