@@ -20,7 +20,9 @@ jobs:
     steps:
       - name: Find the veymia.com project and what is live
         run: |
-          curl -fsS -H "Authorization: Bearer $T" "$CF?per_page=50" > projects.json
+          for pg in 1 2 3 4 5; do curl -sS -H "Authorization: Bearer $T" "$CF?page=$pg" > p$pg.json
+            jq -e .success p$pg.json > /dev/null || { jq -c .errors p$pg.json; exit 1; }; [ "$(jq '.result|length' p$pg.json)" = 0 ] && break; done
+          jq -s '{result: (map(.result) | add)}' p*.json > projects.json
           name=$(jq -r '.result[] | select(any(.domains[]?; . == "veymia.com")) | .name' projects.json | head -1)
           [ -n "$name" ] || { echo "No Pages project has veymia.com"; jq -r '.result[] | .name + " " + (.domains|join(","))' projects.json; exit 1; }
           echo "NAME=$name" >> "$GITHUB_ENV"
