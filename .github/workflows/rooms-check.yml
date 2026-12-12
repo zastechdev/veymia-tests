@@ -1,4 +1,4 @@
-# Checks that online rooms (Ludo and 8-ball pool) on play.veymia.com answer. Started by hand only; reads nothing private.
+# Checks that online rooms (Ludo and 8-ball pool) on play.veymia.com answer, and that every app update file is there. Started by hand only; reads nothing private.
 name: rooms-check
 on: workflow_dispatch
 permissions: { contents: read }
@@ -24,3 +24,14 @@ jobs:
             ws.onclose = (e) => { clearTimeout(t); if (e.code !== 1000) { console.log(name, "closed", e.code, e.reason); bad = 1; } done(); };
           });
           (async () => { await one("ludo"); await one("pool"); process.exit(bad); })();'
+      - name: App update files (Android and Windows)
+        if: always()
+        run: |
+          for g in veyblock veybubble veydrift veyforge veygrove veyhold veyjewel veykart veyking veyludo veypool veysol veysort veytile veyword; do
+            for k in android windows; do
+              m=$(curl -fsS -A 'Mozilla/5.0 update-check' "https://play.veymia.com/updates/$g/$k.json") || { echo "$g $k.json missing"; bad=1; continue; }
+              u=$(echo "$m" | jq -r 'if .url then .url else .platforms["windows-x86_64"].url end')
+              c=$(curl -s -o /dev/null -w '%{http_code}' -I -A 'Mozilla/5.0 update-check' "$u"); echo "$g $k $(echo "$m" | jq -r .version) $c"; [ "$c" = 200 ] || bad=1
+            done
+          done
+          [ -z "${bad:-}" ]
