@@ -1,0 +1,36 @@
+# veymia.com (the Cloudflare Pages project connected to zastechdev/veymia, automatic deployments off).
+# Started by hand only. "check" shows what is live; "deploy" starts one Cloudflare build of the main branch
+# and waits for it. No code is checked out or stored here. Needs the CLOUDFLARE_API_TOKEN secret.
+name: site-deploy
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check or deploy
+        default: check
+permissions: { contents: read }
+concurrency: { group: site-deploy, cancel-in-progress: false }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CF: https://api.cloudflare.com/client/v4/accounts/c92b0abea35405fbf0eedee3ab3c21b0/pages/projects
+      T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Find the veymia.com project and what is live
+        run: |
+          curl -fsS -H "Authorization: Bearer $T" "$CF?per_page=50" > projects.json
+          name=$(jq -r '.result[] | select(any(.domains[]?; . == "veymia.com")) | .name' projects.json | head -1)
+          [ -n "$name" ] || { echo "No Pages project has veymia.com"; jq -r '.result[] | .name + " " + (.domains|join(","))' projects.json; exit 1; }
+          echo "NAME=$name" >> "$GITHUB_ENV"
+          jq '.result[] | select(.name == "'"$name"'") | {name, source: .source.type, repo: .source.config.repo_name, production_branch, auto: .source.config.production_deployments_enabled, live: {id: .canonical_deployment.id, commit: .canonical_deployment.deployment_trigger.metadata.commit_hash, message: .canonical_deployment.deployment_trigger.metadata.commit_message, at: .canonical_deployment.created_on}}' projects.json
+      - name: Build and deploy main once
+        if: inputs.mode == 'deploy'
+        run: |
+          r=$(curl -fsS -X POST -H "Authorization: Bearer $T" -F branch=main "$CF/$NAME/deployments")
+          id=$(echo "$r" | jq -r .result.id); echo "deployment $id, commit $(echo "$r" | jq -r .result.deployment_trigger.metadata.commit_hash)"
+          for i in $(seq 1 60); do
+            s=$(curl -fsS -H "Authorization: Bearer $T" "$CF/$NAME/deployments/$id" | jq -r '.result.latest_stage | .name + " " + .status')
+            echo "$s"; case "$s" in "deploy success") exit 0;; *failure*|*canceled*) exit 1;; esac; sleep 15
+          done; exit 1
