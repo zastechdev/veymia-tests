@@ -79,6 +79,9 @@ jobs:
         run: bash scripts/release-pack.sh
       - uses: actions/download-artifact@v4
         with: { name: windows-apps, path: release/out }
+      - name: Windows updates are signed with the key installed apps trust
+        if: env.TEST_KEY != '1'
+        run: node scripts/update-sig.mjs release/out
       - name: Android live updates
         run: bash scripts/app-android.sh ${{ inputs.games }}
       - name: Keep the other live Windows and Android files
