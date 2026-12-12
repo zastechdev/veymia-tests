@@ -32,8 +32,10 @@ jobs:
         with: { repository: zastechdev/veymia-games, ref: "${{ inputs.ref }}", token: "${{ secrets.GAMES_TOKEN }}", persist-credentials: false }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Shared packages
+        run: npm ci --no-audit --no-fund
       - name: Build every game, the server code and the rooms Worker
-        run: bash scripts/release-pack.sh > /dev/null
+        run: bash scripts/release-pack.sh
       - name: Keep the live Windows and Android files
         run: node scripts/keep-live.mjs release/out
       - name: Rooms Worker (online Ludo and 8-ball pool)
