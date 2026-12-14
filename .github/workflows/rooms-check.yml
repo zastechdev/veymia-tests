@@ -1,4 +1,4 @@
-# Checks that online rooms (Ludo and 8-ball pool) on play.veymia.com answer, and that every app update file is there. Started by hand only; reads nothing private.
+# Checks that online rooms (Ludo, 8-ball pool and chess) on play.veymia.com answer, and that every app update file is there. Started by hand only; reads nothing private.
 name: rooms-check
 on: workflow_dispatch
 permissions: { contents: read }
@@ -24,6 +24,24 @@ jobs:
             ws.onclose = (e) => { clearTimeout(t); if (e.code !== 1000) { console.log(name, "closed", e.code, e.reason); bad = 1; } done(); };
           });
           (async () => { await one("ludo"); await one("pool"); process.exit(bad); })();'
+      - name: Open a chess room, join it from a second player, play one move, then leave
+        if: always()
+        run: |
+          node -e '
+          const rnd = (abc, n) => Array.from({ length: n }, () => abc[Math.floor(Math.random() * abc.length)]).join("");
+          const code = rnd("ABCDEFGHJKMNPQRSTUVWXYZ23456789", 5), base = "wss://play.veymia.com/api/chess/" + code;
+          const open = (q) => new Promise((ok, no) => { const ws = new WebSocket(base + "?pid=" + rnd("abcdefghijklmnopqrstuvwxyz0123456789", 20) + "&" + q); ws.msgs = []; ws.onmessage = (e) => ws.msgs.push(JSON.parse(e.data)); ws.onopen = () => ok(ws); ws.onerror = () => no(new Error("no connection")); });
+          const wait = (ws, f, what) => new Promise((ok, no) => { const t0 = Date.now(); const k = setInterval(() => { const m = ws.msgs.find(f); if (m) { clearInterval(k); ok(m); } else if (Date.now() - t0 > 10000) { clearInterval(k); no(new Error(what + ": no answer in 10 s " + JSON.stringify(ws.msgs.slice(-2)))); } }, 100); });
+          (async () => {
+            const a = await open("name=Check&create=1&clock=0&color=0");
+            await wait(a, (m) => m.t === "room" && m.status === "lobby", "room made"); console.log("chess room", code, "made");
+            const b = await open("name=Second");
+            await wait(b, (m) => m.t === "room" && m.status === "play", "second player joins"); console.log("second player joined, game on");
+            a.send(JSON.stringify({ t: "move", u: "e2e4", n: 0 }));
+            await wait(b, (m) => m.t === "mv" && m.u === "e2e4", "move relayed"); console.log("move e2e4 reached the other player");
+            a.send(JSON.stringify({ t: "leave" })); b.send(JSON.stringify({ t: "leave" }));
+            setTimeout(() => { a.close(1000); b.close(1000); process.exit(0); }, 500);
+          })().catch((e) => { console.log("chess", e.message); process.exit(1); });'
       - name: App update files (Android and Windows)
         if: always()
         run: |
