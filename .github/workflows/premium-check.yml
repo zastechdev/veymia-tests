@@ -38,9 +38,11 @@ jobs:
           mkdir -p device-results; status=0
           for g in ${{ needs.setup.outputs.games }}; do
             echo "############ $g"
-            google-chrome --headless=new --no-sandbox --remote-debugging-port=9222 --remote-allow-origins='*' --user-data-dir="$RUNNER_TEMP/chrome-$g" \
+            google-chrome --headless=new --disable-gpu --remote-debugging-address=127.0.0.1 --no-sandbox --remote-debugging-port=9222 --remote-allow-origins='*' --user-data-dir="$RUNNER_TEMP/chrome-$g" \
               --window-size=1280,800 --autoplay-policy=no-user-gesture-required "http://127.0.0.1:4300/$g/" > "$RUNNER_TEMP/chrome-$g.log" 2>&1 &
-            cpid=$!; sleep 5
+            cpid=$!
+            for i in $(seq 1 30); do curl -s http://127.0.0.1:9222/json/version | grep -q Browser && break; sleep 1; done
+            curl -s http://127.0.0.1:9222/json/version || { echo "Chrome did not open its debugging port"; cat "$RUNNER_TEMP/chrome-$g.log"; status=1; continue; }
             node "tests/device/smoke-$g.mjs" "http://127.0.0.1:9222" device-results web || status=1
             kill $cpid 2>/dev/null; sleep 2
           done
