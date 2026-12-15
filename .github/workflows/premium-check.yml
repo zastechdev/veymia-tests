@@ -1,5 +1,6 @@
 # Full check of upgraded games before release: browser, Windows and Android, on free GitHub runners.
-# Started by pushes to the claude/ work branches. check.txt holds "<veymia-games branch> <games...>".
+# Started by pushes to the claude/ work branches. check.txt holds "<veymia-games branch> <games...>",
+# and optionally a line "only: web android windows" to run some of the checks.
 # The game source is checked out at run time and never stored here; only test screenshots and logs are kept.
 name: premium check
 on:
@@ -7,21 +8,23 @@ on:
     branches: ["claude/**"]
     paths: ["check.txt", ".github/workflows/premium-check.yml"]
 permissions: { contents: read }
-concurrency: { group: "premium-check-${{ github.ref }}", cancel-in-progress: true }
+concurrency: { group: "premium-check-${{ github.run_id }}" }
 
 jobs:
   setup:
     runs-on: ubuntu-latest
-    outputs: { ref: "${{ steps.c.outputs.ref }}", games: "${{ steps.c.outputs.games }}" }
+    outputs: { ref: "${{ steps.c.outputs.ref }}", games: "${{ steps.c.outputs.games }}", only: "${{ steps.c.outputs.only }}" }
     steps:
       - uses: actions/checkout@v4
       - id: c
         run: |
           read -r ref games < check.txt
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"; echo "games=$games" >> "$GITHUB_OUTPUT"; echo "$ref: $games"
+          only=$(sed -n 's/^only: *//p' check.txt); only=${only:-web android windows}
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"; echo "games=$games" >> "$GITHUB_OUTPUT"; echo "only=$only" >> "$GITHUB_OUTPUT"; echo "$ref: $games ($only)"
 
   web:
     needs: setup
+    if: contains(needs.setup.outputs.only, 'web')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -33,7 +36,10 @@ jobs:
         run: npm ci --no-audit --no-fund && bash scripts/release-pack.sh
       - name: Play each game in Chrome, with the site's security rules
         run: |
-          node scripts/serve-out.mjs 4300 & sleep 2
+          # the real site locally: game files with the site's security headers, plus the server code (local database)
+          (cd release && npx -y wrangler@4 pages dev out --port 4300 --ip 127.0.0.1 > "$RUNNER_TEMP/pages-dev.log" 2>&1 &)
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:4300/veyforge/ && break; sleep 2; done
+          curl -s -o /dev/null -w 'site %{http_code}\n' http://127.0.0.1:4300/veyforge/ ; curl -s http://127.0.0.1:4300/api/shop/config; echo
           (cd tests/device && npm ci --no-audit --no-fund)
           mkdir -p device-results; status=0
           for g in ${{ needs.setup.outputs.games }}; do
@@ -46,6 +52,7 @@ jobs:
             node "tests/device/smoke-$g.mjs" "http://127.0.0.1:9222" device-results web || status=1
             kill $cpid 2>/dev/null; sleep 2
           done
+          echo "== local server log (last lines)"; tail -30 "$RUNNER_TEMP/pages-dev.log"
           exit $status
       - if: always()
         uses: actions/upload-artifact@v4
@@ -53,6 +60,7 @@ jobs:
 
   android:
     needs: setup
+    if: contains(needs.setup.outputs.only, 'android')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -96,6 +104,7 @@ jobs:
 
   windows:
     needs: setup
+    if: contains(needs.setup.outputs.only, 'windows')
     runs-on: windows-latest
     timeout-minutes: 120
     defaults: { run: { shell: bash } }
