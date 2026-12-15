@@ -1,2 +1,2 @@
-claude/project-thread-xdg1zf veygrove veydrift
-only: android
+claude/project-thread-xdg1zf veygrove
+only: web windows
