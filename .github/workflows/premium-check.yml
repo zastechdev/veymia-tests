@@ -1,0 +1,162 @@
+# Full check of upgraded games before release: browser, Windows and Android, on free GitHub runners.
+# Started by pushes to the claude/ work branches. check.txt holds "<veymia-games branch> <games...>".
+# The game source is checked out at run time and never stored here; only test screenshots and logs are kept.
+name: premium check
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["check.txt", ".github/workflows/premium-check.yml"]
+permissions: { contents: read }
+concurrency: { group: "premium-check-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs: { ref: "${{ steps.c.outputs.ref }}", games: "${{ steps.c.outputs.games }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          read -r ref games < check.txt
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"; echo "games=$games" >> "$GITHUB_OUTPUT"; echo "$ref: $games"
+
+  web:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: zastechdev/veymia-games, ref: "${{ needs.setup.outputs.ref }}", token: "${{ secrets.GAMES_TOKEN }}", persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build the games, the server code and the rooms Worker (same as a web release)
+        run: npm ci --no-audit --no-fund && bash scripts/release-pack.sh
+      - name: Play each game in Chrome, with the site's security rules
+        run: |
+          node scripts/serve-out.mjs 4300 & sleep 2
+          (cd tests/device && npm ci --no-audit --no-fund)
+          mkdir -p device-results; status=0
+          for g in ${{ needs.setup.outputs.games }}; do
+            echo "############ $g"
+            google-chrome --headless=new --no-sandbox --remote-debugging-port=9222 --remote-allow-origins='*' --user-data-dir="$RUNNER_TEMP/chrome-$g" \
+              --window-size=1280,800 --autoplay-policy=no-user-gesture-required "http://127.0.0.1:4300/$g/" > "$RUNNER_TEMP/chrome-$g.log" 2>&1 &
+            cpid=$!; sleep 5
+            node "tests/device/smoke-$g.mjs" "http://127.0.0.1:9222" device-results web || status=1
+            kill $cpid 2>/dev/null; sleep 2
+          done
+          exit $status
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: web-results, path: device-results, if-no-files-found: ignore, retention-days: 7 }
+
+  android:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: zastechdev/veymia-games, ref: "${{ needs.setup.outputs.ref }}", token: "${{ secrets.GAMES_TOKEN }}", persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Android test builds (same app, WebView inspectable), and the live release APK people have
+        run: |
+          npm ci --no-audit --no-fund
+          mkdir -p out/downloads out-test
+          for g in ${{ needs.setup.outputs.games }}; do
+            (cd $g && npm ci --no-audit --no-fund
+             node -e "const f='capacitor.config.json',c=require('./'+f);c.android=c.android||{};c.android.webContentsDebuggingEnabled=true;require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+             VITE_NO_UPDATES=1 npm run build && npx cap sync android && (cd android && ./gradlew assembleDebug --no-daemon -q)
+             cp android/app/build/outputs/apk/debug/app-debug.apk ../out-test/$g-test.apk)
+            curl -fsS -A 'Mozilla/5.0 veymia-check' -o out/downloads/$g.apk "https://play.veymia.com/downloads/$g.apk"
+          done
+          ls -la out/downloads out-test
+      - name: Turn on fast emulation (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulator, release APK checks, then play every game
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: EMULATOR_RUNNING=1 bash tests/device/android.sh ${{ needs.setup.outputs.games }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: android-results, path: device-results, if-no-files-found: ignore, retention-days: 7 }
+
+  windows:
+    needs: setup
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults: { run: { shell: bash } }
+    steps:
+      - run: git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with: { repository: zastechdev/veymia-games, ref: "${{ needs.setup.outputs.ref }}", token: "${{ secrets.GAMES_TOKEN }}", persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        with: { path: "~/.cargo/registry", key: "cargo-registry-v1" }
+      - name: Windows installers (throwaway test signing key) and test builds (debugging port built in)
+        run: |
+          npm ci --no-audit --no-fund
+          export CARGO_TARGET_DIR="$PWD/.cargo-target"
+          mkdir -p out/downloads out-test
+          first=1
+          for g in ${{ needs.setup.outputs.games }}; do
+            (cd $g && npm ci --no-audit --no-fund)
+            if [ $first = 1 ]; then (cd $g && npx tauri signer generate --ci -p test -w "$RUNNER_TEMP/test.key" -f > /dev/null); first=0; fi
+            export TAURI_SIGNING_PRIVATE_KEY="$RUNNER_TEMP/test.key" TAURI_SIGNING_PRIVATE_KEY_PASSWORD=test
+            (cd $g && npx tauri build)
+            ver=$(node -p "require('./$g/package.json').version")
+            cp "$CARGO_TARGET_DIR/release/bundle/nsis/${g}_${ver}_x64-setup.exe" out/downloads/$g-setup.exe
+            (cd $g && node -e "const f='src-tauri/tauri.conf.json',c=require('./'+f);c.app.windows[0].additionalBrowserArgs='--remote-debugging-port=9222 --remote-allow-origins=*';require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+             VITE_NO_UPDATES=1 npx tauri build --no-bundle && git checkout src-tauri/tauri.conf.json)
+            cp "$CARGO_TARGET_DIR/release/$g.exe" out-test/$g-test.exe
+          done
+          ls -la out/downloads out-test
+      - name: Install with the real installers, then play every game
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force -Path device-results | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($name) { try { $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $bmp.Save((Join-Path (Get-Location) "device-results/windows-$name.png")) } catch { Write-Host "screenshot failed: $name" } }
+          function KillWebViews { Get-Process msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2 }
+          Push-Location tests/device; npm ci --no-audit --no-fund; Pop-Location
+          $status = 0
+          foreach ($game in "${{ needs.setup.outputs.games }}".Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries)) {
+            Write-Host "############ $game"
+            $setup = Join-Path (Get-Location) "out/downloads/$game-setup.exe"
+            Start-Process -FilePath $setup -ArgumentList "/S" -Wait
+            $exe = Join-Path $env:LOCALAPPDATA "$game/$game.exe"
+            if (-not (Test-Path $exe)) { Write-Host "FAIL: $game not installed at $exe"; $status = 1; continue }
+            Write-Host "PASS installed: $exe"
+            $app = Start-Process -FilePath $exe -PassThru
+            Start-Sleep -Seconds 15
+            Shot "$game-installed-app"
+            if ($app.HasExited) { Write-Host "FAIL: installed $game closed by itself"; $status = 1 } else { Write-Host "PASS installed $game opens and keeps running"; Stop-Process -Id $app.Id -Force }
+            KillWebViews
+            $env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $env:TEMP "wv2-$game"
+            $test = Start-Process -FilePath (Join-Path (Get-Location) "out-test/$game-test.exe") -PassThru
+            $ok = $false
+            for ($i = 0; $i -lt 40; $i++) { $r = curl.exe -s -m 20 --noproxy "*" "http://127.0.0.1:9222/json/version"; if ($r -match "Browser") { $ok = $true; break }; Start-Sleep -Seconds 3 }
+            if (-not $ok) { Write-Host "FAIL: $game test connection did not open"; Shot "$game-test-start"; $status = 1; Stop-Process -Id $test.Id -Force -ErrorAction SilentlyContinue; KillWebViews; continue }
+            Start-Sleep -Seconds 3
+            node "tests/device/smoke-$game.mjs" "http://127.0.0.1:9222" device-results windows
+            if ($LASTEXITCODE -ne 0) { $status = 1 }
+            if ($test.HasExited) { Write-Host "FAIL: $game closed unexpectedly"; $status = 1 } else { Stop-Process -Id $test.Id -Force }
+            KillWebViews
+          }
+          exit $status
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: windows-results, path: device-results, if-no-files-found: ignore, retention-days: 7 }
