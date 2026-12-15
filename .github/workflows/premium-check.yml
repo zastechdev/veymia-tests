@@ -171,3 +171,46 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: windows-results, path: device-results, if-no-files-found: ignore, retention-days: 7 }
+
+  live:
+    needs: setup
+    if: contains(needs.setup.outputs.only, 'live')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: zastechdev/veymia-games, ref: "${{ needs.setup.outputs.ref }}", token: "${{ secrets.GAMES_TOKEN }}", persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Versions, app updates and server code on play.veymia.com
+        run: |
+          ua='Mozilla/5.0 veymia-live-check'; bad=0
+          for g in ${{ needs.setup.outputs.games }}; do
+            want=$(node -p "require('./$g/package.json').version")
+            page=$(curl -s -o /dev/null -w '%{http_code}' -A "$ua" "https://play.veymia.com/$g/")
+            js=$(curl -fsS -A "$ua" "https://play.veymia.com/$g/" | grep -oE '/'$g'/assets/index-[A-Za-z0-9_-]+\.js' | head -1)
+            hasv=$(curl -fsS -A "$ua" "https://play.veymia.com$js" | grep -c "$want" || true)
+            a=$(curl -fsS -A "$ua" "https://play.veymia.com/updates/$g/android.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
+            w=$(curl -fsS -A "$ua" "https://play.veymia.com/updates/$g/windows.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
+            dl=$(curl -s -o /dev/null -w '%{http_code}' -I -A "$ua" "https://play.veymia.com/downloads/$g-setup.exe")
+            echo "$g: page $page, web build has $want: $hasv, Android update $a, Windows update $w, Windows download $dl"
+            [ "$page" = 200 ] && [ "$hasv" -ge 1 ] && [ "$a" = "$want" ] && [ "$w" = "$want" ] && [ "$dl" = 200 ] || bad=1
+          done
+          p="vp_$(head -c 200 /dev/urandom | tr -dc 'a-z0-9' | head -c 24)"
+          r=$(curl -s -A "$ua" "https://play.veymia.com/api/drift/ghost?list=AAAAAAA"); echo "veydrift ghost service: $r"; echo "$r" | grep -q '"list"' || bad=1
+          r=$(curl -s -A "$ua" -H 'Content-Type: application/json' -d "{\"a\":\"thanks\",\"p\":\"$p\"}" "https://play.veymia.com/api/grove/gift"); echo "veygrove gift service: $r"; echo "$r" | grep -q '"list"' || bad=1
+          exit $bad
+      - name: Play each game on play.veymia.com in Chrome
+        run: |
+          (cd tests/device && npm ci --no-audit --no-fund)
+          mkdir -p device-results; status=0
+          for g in ${{ needs.setup.outputs.games }}; do
+            echo "############ $g"
+            google-chrome --headless=new --disable-gpu --no-sandbox --remote-debugging-port=9222 --remote-allow-origins='*' --user-data-dir="$RUNNER_TEMP/chrome-$g" \
+              --window-size=1280,800 --autoplay-policy=no-user-gesture-required --user-agent='Mozilla/5.0 (X11; Linux x86_64) Chrome veymia-live-check' "https://play.veymia.com/$g/" > "$RUNNER_TEMP/chrome-$g.log" 2>&1 &
+            cpid=$!
+            for i in $(seq 1 30); do curl -s http://127.0.0.1:9222/json/version | grep -q Browser && break; sleep 1; done
+            node "tests/device/smoke-$g.mjs" "http://127.0.0.1:9222" device-results live || status=1
+            kill $cpid 2>/dev/null; sleep 2
+          done
+          exit $status
