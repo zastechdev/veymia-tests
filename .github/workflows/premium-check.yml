@@ -188,8 +188,8 @@ jobs:
           for g in ${{ needs.setup.outputs.games }}; do
             want=$(node -p "require('./$g/package.json').version")
             page=$(curl -s -o /dev/null -w '%{http_code}' -A "$ua" "https://play.veymia.com/$g/")
-            js=$(curl -fsS -A "$ua" "https://play.veymia.com/$g/" | grep -oE '/'$g'/assets/index-[A-Za-z0-9_-]+\.js' | head -1)
-            hasv=$(curl -fsS -A "$ua" "https://play.veymia.com$js" | grep -c "$want" || true)
+            js=$(curl -fsS -A "$ua" "https://play.veymia.com/$g/" | grep -oE 'assets/index-[A-Za-z0-9_-]+\.js' | head -1)
+            hasv=0; [ -n "$js" ] && hasv=$(curl -fsS -A "$ua" "https://play.veymia.com/$g/$js" | grep -c "$want" || true)
             a=$(curl -fsS -A "$ua" "https://play.veymia.com/updates/$g/android.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
             w=$(curl -fsS -A "$ua" "https://play.veymia.com/updates/$g/windows.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
             dl=$(curl -s -o /dev/null -w '%{http_code}' -I -A "$ua" "https://play.veymia.com/downloads/$g-setup.exe")
