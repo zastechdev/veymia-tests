@@ -1,0 +1,14 @@
+# Checks the live veymia.com top bar at desktop and phone size.
+name: header-test
+on:
+  push:
+    branches: ['claude/**']
+    paths: [headertest.mjs, .github/workflows/header-test.yml]
+permissions: { contents: read }
+jobs:
+  header:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save puppeteer-core@23 >/dev/null 2>&1 && node headertest.mjs
