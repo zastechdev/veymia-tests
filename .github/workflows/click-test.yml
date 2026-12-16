@@ -1,0 +1,16 @@
+# Clicks Play and each platform icon on live veymia.com game tiles and prints where each click goes.
+name: click-test
+on:
+  push:
+    branches: ['claude/**']
+    paths: [clicktest.mjs, .github/workflows/click-test.yml]
+permissions: { contents: read }
+jobs:
+  click:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save puppeteer-core@23 >/dev/null 2>&1 && node clicktest.mjs
+      - name: Cache headers of the script
+        run: curl -sSI -A 'Mozilla/5.0 veymia-site-check' https://veymia.com/scripts/portal.js | grep -i -E 'cache|age|etag'
