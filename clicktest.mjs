@@ -33,3 +33,4 @@ console.log('scripts on home: ' + (await p.$$eval('script[src]', (s) => s.map((x
 for (const [sz, vp] of Object.entries(sizes)) { await p.setViewport({ ...vp, height: sz === 'phone' ? 2400 : 1900 }); await p.goto('https://veymia.com/', { waitUntil: 'networkidle2' }); await p.screenshot({ path: sz + '.png' }); console.log('=== ' + sz + '.png'); console.log(readFileSync(sz + '.png').toString('base64')); }
 await browser.close();
 process.exit(bad);
+// run 1797438567
