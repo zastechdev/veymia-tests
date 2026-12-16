@@ -1,0 +1,39 @@
+# Opens the live veymia.com home page as a visitor would, at desktop and phone sizes, checks what it shows and keeps screenshots.
+name: site-look
+on:
+  push:
+    branches: ['claude/**']
+    paths: [site-look.txt, .github/workflows/site-look.yml]
+permissions: { contents: read }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Home page content
+        run: |
+          ua='Mozilla/5.0 veymia-site-check'
+          curl -sS -A "$ua" "https://veymia.com/?v=$GITHUB_RUN_ID" -o home.html
+          echo "platform switch: $(grep -c 'class="pt-plat"' home.html), search box: $(grep -c 'id="pt-q"' home.html)"
+          echo "platform icons: $(grep -o 'class="pt-go"' home.html | wc -l) (browser $(grep -o 'data-plat="web"' home.html | wc -l), windows $(grep -o 'data-plat="win"' home.html | wc -l), android $(grep -o 'data-plat="apk"' home.html | wc -l))"
+          echo "featured picture: $(grep -o 'src="/media/feat-veypool.webp"[^>]*' home.html)"
+          echo "About veymia: $(grep -c 'About veymia' home.html), questions: $(grep -c 'pt-faq' home.html), badges: $(grep -c 'pt-promise' home.html), FAQPage: $(grep -c FAQPage home.html)"
+          echo "Help link: $(grep -o 'href="[^"]*"[^>]*><[^>]*>[^<]*</[^>]*><span>Help' home.html | head -1 | cut -c1-30)"
+          echo "/about/ -> $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' -A "$ua" https://veymia.com/about/)"
+          echo "/about -> $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' -A "$ua" https://veymia.com/about)"
+          bad=0; for u in / /games/ /contact/ /privacy/ /refunds/ /terms/ /games/veypool/ /games/veyforge/ /online-games/ /404; do
+            n=$(curl -sS -A "$ua" "https://veymia.com$u" | grep -o 'href="[^"]*#help"' | wc -l); echo "links to the removed questions on $u: $n"; [ "$n" = 0 ] || bad=1; done
+          echo "portal.js has season fix: $(curl -sS -A "$ua" "https://veymia.com/scripts/portal.js?v=$GITHUB_RUN_ID" | grep -c "const tag")"
+          echo "season tagline now: $(curl -sS -A "$ua" https://play.veymia.com/seasons.json | python3 -c 'import json,sys; [print(s["id"], repr(s.get("tagline"))) for s in json.load(sys.stdin)["seasons"]]')"
+          exit $bad
+      - name: Screenshots at desktop and phone size
+        run: |
+          for s in desktop:1366,900 phone:390,844; do n=${s%%:*}; w=${s#*:};
+            google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=$w --virtual-time-budget=8000 --screenshot=$n.png "https://veymia.com/?v=$GITHUB_RUN_ID-$n"; done
+          google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=390,2400 --virtual-time-budget=8000 --screenshot=phone-long.png "https://veymia.com/?v=$GITHUB_RUN_ID-pl"
+          google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1366,2000 --virtual-time-budget=8000 --screenshot=desktop-long.png "https://veymia.com/?v=$GITHUB_RUN_ID-dl"
+          google-chrome --headless=new --no-sandbox --virtual-time-budget=8000 --dump-dom "https://veymia.com/?v=$GITHUB_RUN_ID-dom" > dom.html
+          echo "banner after script: $(grep -o '<strong id="pt-season-title">[^<]*</strong><span id="pt-season-text">[^<]*' dom.html | sed 's/<[^>]*>/ | /g')"
+          ls -la *.png
+      - uses: actions/upload-artifact@v4
+        with: { name: home-screens, path: '*.png' }
