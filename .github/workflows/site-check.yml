@@ -39,3 +39,12 @@ jobs:
           for f in brand/veymia-logo-dark.svg brand/veymia-logo.svg favicon.svg; do b=$(curl -sS -A "$ua" "https://veymia.com/$f"); echo "$f: paths $(echo "$b" | grep -o '<path' | wc -l), old Z mark $(echo "$b" | grep -c 'M23.64 290.09')"; done
           for f in favicon.png brand/apple-touch-icon.png brand/veymia-social-card-v3.png media/social-veypool.jpg; do echo "$f: $(curl -sS -A "$ua" "https://veymia.com/$f" | sha256sum | cut -c1-16)"; done
           echo "share image: $(grep -o 'og:image" content="[^"]*"' home.html)"
+      - name: Which games have a browser, Windows and Android version
+        run: |
+          ua='Mozilla/5.0 veymia-site-check'
+          for s in veyforge veydrift veygrove veyking veyludo veypool; do
+            w=$(curl -sS -o /dev/null -L -w '%{http_code}' -A "$ua" "https://play.veymia.com/$s/")
+            x=$(curl -sS -o /dev/null -L -r 0-99 -w '%{http_code} %{size_download}' -A "$ua" "https://play.veymia.com/downloads/$s-setup.exe")
+            a=$(curl -sS -o /dev/null -L -r 0-99 -w '%{http_code} %{size_download}' -A "$ua" "https://play.veymia.com/downloads/$s.apk")
+            echo "$s browser $w | windows $x | android $a"
+          done
