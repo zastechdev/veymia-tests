@@ -35,6 +35,6 @@ jobs:
           google-chrome --headless=new --no-sandbox --virtual-time-budget=8000 --dump-dom "https://veymia.com/?v=$GITHUB_RUN_ID-dom" > dom.html
           echo "banner after script: $(grep -o '<strong id="pt-season-title">[^<]*</strong><span id="pt-season-text">[^<]*' dom.html | sed 's/<[^>]*>/ | /g')"
           ls -la *.png
-          for f in desktop phone desktop-long phone-long; do convert $f.png -resize 'x1400>' -quality 72 $f.jpg; echo "=== $f.jpg $(stat -c %s $f.jpg)"; base64 -w0 $f.jpg; echo; echo "=== end"; done
+          for f in desktop phone desktop-long phone-long; do echo "=== $f.png"; base64 -w0 $f.png; echo; echo "=== end"; done
       - uses: actions/upload-artifact@v4
         with: { name: home-screens, path: '*.png' }
