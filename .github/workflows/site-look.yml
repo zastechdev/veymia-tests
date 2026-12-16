@@ -18,7 +18,7 @@ jobs:
           echo "platform icons: $(grep -o 'class="pt-go"' home.html | wc -l) (browser $(grep -o 'data-plat="web"' home.html | wc -l), windows $(grep -o 'data-plat="win"' home.html | wc -l), android $(grep -o 'data-plat="apk"' home.html | wc -l))"
           echo "featured picture: $(grep -o 'src="/media/feat-veypool.webp"[^>]*' home.html)"
           echo "About veymia: $(grep -c 'About veymia' home.html), questions: $(grep -c 'pt-faq' home.html), badges: $(grep -c 'pt-promise' home.html), FAQPage: $(grep -c FAQPage home.html)"
-          echo "Help link: $(grep -o 'href="[^"]*"[^>]*><[^>]*>[^<]*</[^>]*><span>Help' home.html | head -1 | cut -c1-30)"
+          echo "Help links: $(grep -o '<a[^>]*href="[^"]*"[^>]*>\(<[^>]*>\)*<span>Help</span>' home.html | grep -o 'href="[^"]*"' | sort | uniq -c | tr '\n' ' ')"
           echo "/about/ -> $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' -A "$ua" https://veymia.com/about/)"
           echo "/about -> $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' -A "$ua" https://veymia.com/about)"
           bad=0; for u in / /games/ /contact/ /privacy/ /refunds/ /terms/ /games/veypool/ /games/veyforge/ /online-games/ /404; do
@@ -35,5 +35,6 @@ jobs:
           google-chrome --headless=new --no-sandbox --virtual-time-budget=8000 --dump-dom "https://veymia.com/?v=$GITHUB_RUN_ID-dom" > dom.html
           echo "banner after script: $(grep -o '<strong id="pt-season-title">[^<]*</strong><span id="pt-season-text">[^<]*' dom.html | sed 's/<[^>]*>/ | /g')"
           ls -la *.png
+          for f in desktop phone desktop-long phone-long; do convert $f.png -resize 'x1400>' -quality 72 $f.jpg; echo "=== $f.jpg $(stat -c %s $f.jpg)"; base64 -w0 $f.jpg; echo; echo "=== end"; done
       - uses: actions/upload-artifact@v4
         with: { name: home-screens, path: '*.png' }
