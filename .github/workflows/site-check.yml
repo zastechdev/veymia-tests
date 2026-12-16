@@ -1,0 +1,19 @@
+# Reads veymia.com/games and a game page as a visitor would, and shows each game's tag.
+name: site-check
+on:
+  push:
+    branches: ['claude/**']
+    paths: [site-check.txt, .github/workflows/site-check.yml]
+permissions: { contents: read }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Tags on the live games page
+        run: |
+          ua='Mozilla/5.0 veymia-site-check'
+          for u in https://veymia.com/games https://veymia.com/games/ "https://veymia.com/games?nocache=$GITHUB_RUN_ID" https://veymia.com/games/veyforge/; do
+            curl -sS -D h.txt -A "$ua" "$u" -o p.html; echo "== $u $(head -1 h.txt | tr -d '\r') $(grep -i -E '^(cf-cache-status|age|cache-control):' h.txt | tr -d '\r' | tr '\n' ' ')"
+            echo "Early access: $(grep -o -i 'early access' p.html | wc -l), New: $(grep -o '>New<' p.html | wc -l)"
+          done
