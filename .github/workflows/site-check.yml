@@ -25,6 +25,9 @@ jobs:
           echo "small tiles under Featured or in rows: $(grep -o 'pt-strip' home.html | wc -l) strips, $(grep -o 'class="pt-tile' home.html | wc -l) tiles in total"
           echo "/about/ -> $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' -A "$ua" https://veymia.com/about/)"
           echo "/contact/ -> $(curl -sS -o /dev/null -w '%{http_code}' -A "$ua" https://veymia.com/contact/)"
-          bad=0; for u in / /games/ /contact/ /privacy/ /refunds/ /terms/ /developers/ /games/veypool/ /online-games/; do
+          bad=0; for u in / /games/ /contact/ /privacy/ /refunds/ /terms/ /games/veypool/ /online-games/; do
             n=$(curl -sS -A "$ua" "https://veymia.com$u" | grep -o 'href="[^"]*about[^"]*"' | grep -v 'games/' | wc -l); echo "links to About on $u: $n"; [ "$n" = 0 ] || bad=1; done
+          echo "/developers/ -> $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' -A "$ua" https://veymia.com/developers/)"
+          for u in / /games/ /contact/ /privacy/ /refunds/ /terms/ /games/veypool/ /games/veyforge/ /online-games/ /404; do
+            n=$(curl -sS -A "$ua" "https://veymia.com$u" | grep -o 'href="[^"]*developers[^"]*"' | wc -l); echo "links to For developers on $u: $n"; [ "$n" = 0 ] || bad=1; done
           exit $bad
