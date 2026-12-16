@@ -26,8 +26,16 @@ jobs:
           echo "/about/ -> $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' -A "$ua" https://veymia.com/about/)"
           echo "/contact/ -> $(curl -sS -o /dev/null -w '%{http_code}' -A "$ua" https://veymia.com/contact/)"
           bad=0; for u in / /games/ /contact/ /privacy/ /refunds/ /terms/ /games/veypool/ /online-games/; do
-            n=$(curl -sS -A "$ua" "https://veymia.com$u" | grep -o 'href="[^"]*about[^"]*"' | grep -v 'games/' | wc -l); echo "links to About on $u: $n"; [ "$n" = 0 ] || bad=1; done
+            n=$(curl -sS -A "$ua" "https://veymia.com$u" | grep -o 'href="/about[^"]*"' | wc -l); echo "links to About on $u: $n"; [ "$n" = 0 ] || bad=1; done
           echo "/developers/ -> $(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' -A "$ua" https://veymia.com/developers/)"
           for u in / /games/ /contact/ /privacy/ /refunds/ /terms/ /games/veypool/ /games/veyforge/ /online-games/ /404; do
             n=$(curl -sS -A "$ua" "https://veymia.com$u" | grep -o 'href="[^"]*developers[^"]*"' | wc -l); echo "links to For developers on $u: $n"; [ "$n" = 0 ] || bad=1; done
           exit $bad
+      - name: Logo, favicon and top menu
+        run: |
+          ua='Mozilla/5.0 veymia-site-check'
+          curl -sS -A "$ua" https://veymia.com/ -o home.html
+          echo "top menu: $(grep -o '<nav class="navbar_menu"[^<]*\(<a[^>]*>[^<]*</a>\)*' home.html | grep -o '>[^<]*</a>' | tr -d '<>/a' | tr '\n' ' ')"
+          for f in brand/veymia-logo-dark.svg brand/veymia-logo.svg favicon.svg; do b=$(curl -sS -A "$ua" "https://veymia.com/$f"); echo "$f: paths $(echo "$b" | grep -o '<path' | wc -l), old Z mark $(echo "$b" | grep -c 'M23.64 290.09')"; done
+          for f in favicon.png brand/apple-touch-icon.png brand/veymia-social-card-v3.png media/social-veypool.jpg; do echo "$f: $(curl -sS -A "$ua" "https://veymia.com/$f" | sha256sum | cut -c1-16)"; done
+          echo "share image: $(grep -o 'og:image" content="[^"]*"' home.html)"
